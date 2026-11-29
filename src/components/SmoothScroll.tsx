@@ -139,6 +139,14 @@ export default function SmoothScroll({
         root
           ?.querySelectorAll<HTMLElement>("[data-reveal]")
           .forEach((trigger) => {
+            const direction = trigger.dataset.reveal;
+            const horizontal = direction === "left" || direction === "right";
+            const x = direction === "left"
+              ? -distance
+              : direction === "right"
+                ? distance
+                : 0;
+            const scale = direction === "scale" ? (mobile ? 0.9 : 0.94) : 1;
             const items = trigger.querySelectorAll<HTMLElement>(
               "[data-reveal-item]"
             );
@@ -148,10 +156,17 @@ export default function SmoothScroll({
 
             gsap.fromTo(
               targets,
-              { autoAlpha: 0, y: distance },
+              {
+                autoAlpha: 0,
+                x,
+                y: horizontal || direction === "scale" ? 0 : distance,
+                scale,
+              },
               {
                 autoAlpha: 1,
+                x: 0,
                 y: 0,
+                scale: 1,
                 duration,
                 stagger: items.length ? 0.075 : 0,
                 ease: "power2.out",
@@ -164,6 +179,30 @@ export default function SmoothScroll({
               }
             );
           });
+
+        const processTimeline = root?.querySelector<HTMLElement>(
+          "[data-process-timeline]"
+        );
+        const processProgress = processTimeline?.querySelector<HTMLElement>(
+          ".process-timeline-progress"
+        );
+
+        if (processTimeline && processProgress) {
+          gsap.fromTo(
+            processProgress,
+            { scaleY: 0 },
+            {
+              scaleY: 1,
+              ease: "none",
+              scrollTrigger: {
+                trigger: processTimeline,
+                start: "top 72%",
+                end: "bottom 72%",
+                scrub: 0.35,
+              },
+            }
+          );
+        }
       }, root ?? undefined);
 
       ScrollTrigger.refresh();

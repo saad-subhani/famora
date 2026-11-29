@@ -33,7 +33,7 @@ export default function FAQSection() {
   return (
     <section id="faq" className="relative overflow-hidden py-24 md:py-32">
       <div className="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-[0.82fr_1.18fr] lg:gap-20 lg:px-8">
-        <div data-reveal className="relative min-h-[360px] overflow-hidden rounded-2xl border border-white/10 bg-[#101b2a] sm:min-h-[480px]">
+        <div data-reveal="left" className="relative min-h-[360px] overflow-hidden rounded-2xl border border-white/10 bg-[#101b2a] sm:min-h-[480px]">
           <Image
             src="/images/faq-design-process.webp"
             alt="A digital designer reviewing a website layout and blue color swatches with a client."

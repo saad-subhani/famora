@@ -47,7 +47,7 @@ export default function AboutSection() {
           </a>
         </div>
 
-        <div className="relative mx-auto w-full max-w-2xl" data-reveal>
+        <div className="relative mx-auto w-full max-w-2xl" data-reveal="right">
           <div className="absolute -inset-3 rounded-[1.75rem] border border-accent/20" />
           <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-white/10 bg-[#101b2a]">
             <Image

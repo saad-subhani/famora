@@ -42,7 +42,7 @@ export default function ServiceDetail({ service }: { service: Service }) {
             </div>
           </div>
 
-          <div data-reveal className="relative min-h-[350px] overflow-hidden rounded-2xl border border-white/10 bg-[#101b2a] sm:min-h-[470px]">
+          <div data-reveal="right" className="relative min-h-[350px] overflow-hidden rounded-2xl border border-white/10 bg-[#101b2a] sm:min-h-[470px]">
             <Image
               src={service.image}
               alt={service.imageAlt}

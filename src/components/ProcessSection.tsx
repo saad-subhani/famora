@@ -4,32 +4,39 @@ const STEPS = [
   {
     number: "01",
     title: "Discover",
-    description: "We learn your goals, audience, strengths, and what success should look like.",
+    description:
+      "We learn your goals, audience, strengths, and what success should look like.",
     icon: Compass,
   },
   {
     number: "02",
     title: "Define",
-    description: "Together we set the right priorities, direction, scope, and measures of success.",
+    description:
+      "Together we set the right priorities, direction, scope, and measures of success.",
     icon: FileText,
   },
   {
     number: "03",
     title: "Create",
-    description: "Our strategy, design, and development team turns the plan into real work.",
+    description:
+      "Our strategy, design, and development team turns the plan into real work.",
     icon: Layers3,
   },
   {
     number: "04",
     title: "Grow",
-    description: "We launch, learn from the results, and keep improving what matters.",
+    description:
+      "We launch, learn from the results, and keep improving what matters.",
     icon: Rocket,
   },
 ];
 
 export default function ProcessSection() {
   return (
-    <section id="process" className="relative isolate overflow-hidden bg-[#0d121b] py-24 md:py-32">
+    <section
+      id="process"
+      className="relative isolate overflow-hidden bg-[#0d121b] py-24 md:py-32"
+    >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -left-44 top-1/4 -z-10 h-96 w-96 rounded-full bg-accent/10 blur-[140px]"
@@ -45,31 +52,67 @@ export default function ProcessSection() {
               Good work, made clear at every step.
             </h2>
           </div>
-          <p data-reveal className="max-w-md text-sm leading-7 text-text/55 sm:text-base">
+          <p
+            data-reveal="right"
+            className="max-w-md text-sm leading-7 text-text/55 sm:text-base"
+          >
             A close, practical partnership from the first conversation through
             launch and whatever you want to build next.
           </p>
         </div>
 
-        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4" data-reveal>
-          {STEPS.map((step) => {
-            const Icon = step.icon;
+        <div className="process-timeline" data-process-timeline>
+          <div aria-hidden="true" className="process-timeline-rail">
+            <span className="process-timeline-progress" />
+          </div>
 
-            return (
-              <article data-reveal-item key={step.number} className="rounded-2xl border border-white/10 bg-black/20 p-6 sm:p-7">
-                <div className="mb-10 flex items-center justify-between">
-                  <Icon className="text-accent" size={23} strokeWidth={1.6} />
-                  <span className="font-mono text-xs tracking-widest text-white/30">{step.number}</span>
-                </div>
-                <h3 className="mb-3 text-2xl font-semibold">{step.title}</h3>
-                <p className="text-sm leading-7 text-text/55">{step.description}</p>
-              </article>
-            );
-          })}
+          <div className="process-timeline-list">
+            {STEPS.map((step, index) => {
+              const Icon = step.icon;
+              const leftSide = index % 2 === 0;
+
+              return (
+                <article
+                  key={step.number}
+                  className="process-timeline-entry"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="process-timeline-node"
+                    data-reveal="scale"
+                  >
+                    {step.number}
+                  </span>
+
+                  <div
+                    data-reveal={leftSide ? "left" : "right"}
+                    className={`process-timeline-card ${
+                      leftSide ? "process-timeline-card-left" : ""
+                    }`}
+                  >
+                    <div
+                      className={`process-timeline-card-heading ${
+                        leftSide ? "md:flex-row-reverse" : ""
+                      }`}
+                    >
+                      <span className="process-timeline-icon">
+                        <Icon size={19} strokeWidth={1.7} />
+                      </span>
+                      <h3 className="text-2xl font-semibold">{step.title}</h3>
+                    </div>
+                    <p className="text-sm leading-7 text-text/55">
+                      {step.description}
+                    </p>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
         </div>
 
         <a
           href="#contact"
+          data-reveal="right"
           className="mt-9 inline-flex items-center gap-2 text-sm font-semibold text-accent transition-colors hover:text-blue-300"
         >
           Start with a conversation

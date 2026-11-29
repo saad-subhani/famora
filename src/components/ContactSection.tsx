@@ -75,7 +75,7 @@ export default function ContactSection() {
           </Link>
         </div>
 
-        <div data-reveal className="rounded-[1.75rem] border border-white/10 bg-[#080d15] p-6 shadow-[0_28px_90px_rgba(0,0,0,0.24)] sm:p-9 lg:p-10">
+        <div data-reveal="right" className="rounded-[1.75rem] border border-white/10 bg-[#080d15] p-6 shadow-[0_28px_90px_rgba(0,0,0,0.24)] sm:p-9 lg:p-10">
           <div className="mb-8">
             <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-blue-200/70">Project enquiry</p>
             <h3 className="mt-3 text-2xl font-semibold sm:text-3xl">A few details to get us started.</h3>
