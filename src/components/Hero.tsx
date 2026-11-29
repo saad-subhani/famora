@@ -72,8 +72,8 @@ export default function Hero() {
         >
           <div className="w-[6px] h-[6px] bg-accent-electric rounded-full animate-pulse"></div>
           <span className="text-[13px] font-medium tracking-wide">
-            <span className="text-white/60">Enterprise B2B AI Agency | Established </span>
-            <span className="text-white font-semibold">2024</span>
+            <span className="text-white/60">Digital creative studio · </span>
+            <span className="text-white font-semibold">Islamabad, Pakistan</span>
           </span>
         </motion.div>
 
@@ -91,7 +91,7 @@ export default function Hero() {
             color: "transparent"
           }}
         >
-          <TextDecode text="We Build the AI Systems That Do Your 9-to-5 For You." />
+          <TextDecode text="We Build Bold Brands and Digital Experiences." />
         </motion.h1>
 
         {/* Subtitle */}
@@ -101,7 +101,7 @@ export default function Hero() {
           transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
           className="mt-[24px] mb-[40px] text-[15px] md:text-[18px] font-normal text-white/70 max-w-[720px] text-center leading-relaxed"
         >
-          Autonomous AI Voice Receptionists, Sub-800ms Lead Qualification Engines, and Tailored CRM Infrastructure built for Real Estate, Healthcare, and High-Volume Enterprises. Zero Fluff, Pure ROI.
+          From graphic design and brand identity to thoughtful websites and digital marketing, we help businesses show up with clarity and character.
         </motion.p>
 
         {/* Action Buttons */}
@@ -119,17 +119,17 @@ export default function Hero() {
               <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[50%] h-[3px] bg-white opacity-80 blur-[4px] group-hover:opacity-100 group-hover:w-[80%] transition-all duration-300"></div>
 
               <div className="relative bg-white rounded-full px-[32px] py-[13px] h-full w-full flex items-center justify-center">
-                <span className="text-black text-[15px] font-semibold tracking-wide">Calculate My Automation ROI</span>
+                <span className="text-black text-[15px] font-semibold tracking-wide">Start a Project</span>
               </div>
             </Link>
           </MagneticButton>
 
           <MagneticButton>
             <Link
-              href="/#demos"
+              href="/#services"
               className="px-[30px] py-[13px] rounded-full border border-white/20 text-white font-medium text-[15px] hover:bg-white/10 transition-colors active:scale-95 bg-black/40 backdrop-blur-md flex items-center justify-center"
             >
-              Explore Live AI Demos
+              Explore Our Services
             </Link>
           </MagneticButton>
         </motion.div>

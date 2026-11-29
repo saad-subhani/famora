@@ -5,7 +5,6 @@ import dynamic from "next/dynamic";
 import WhatsAppButton from "@/components/WhatsAppButton";
 
 const CustomCursor = dynamic(() => import("@/components/CustomCursor"), { ssr: false });
-const AIChatbot = dynamic(() => import("@/components/AIChatbot"), { ssr: false });
 const Preloader = dynamic(() => import("@/components/Preloader"), { ssr: false });
 const InteractiveBackground = dynamic(() => import("@/components/InteractiveBackground"), { ssr: false });
 const SmoothScroll = dynamic(() => import("@/components/SmoothScroll"), { ssr: false });
@@ -17,26 +16,26 @@ const plusJakartaSans = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--fon
 
 const siteUrl = "https://famora-ruby.vercel.app";
 const siteDescription =
-  "Famora Marketing is a Pakistan-based creative agency crafting distinctive brands and digital experiences for ambitious businesses around the world.";
+  "Famora Marketing is an Islamabad-based digital creative studio offering web development, graphic design, brand identity, content, and digital marketing.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Famora Marketing | Creative Agency",
+  title: "Famora Marketing | Web, Graphic Design & Digital Marketing",
   description: siteDescription,
   applicationName: "Famora Marketing",
   keywords: [
     "Famora Marketing",
-    "creative agency",
+    "web development",
+    "graphic design",
+    "digital marketing",
     "brand strategy",
     "digital experiences",
-    "web development",
-    "marketing",
-    "Pakistan",
+    "Islamabad",
   ],
   alternates: { canonical: siteUrl },
   icons: { icon: "/images/famora-marketing.png" },
   openGraph: {
-    title: "Famora Marketing | Creative Agency",
+    title: "Famora Marketing | Web, Graphic Design & Digital Marketing",
     description: siteDescription,
     url: siteUrl,
     siteName: "Famora Marketing",
@@ -46,7 +45,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Famora Marketing | Creative Agency",
+    title: "Famora Marketing | Web, Graphic Design & Digital Marketing",
     description: siteDescription,
     images: ["/images/famora-marketing.png"],
   },
@@ -87,7 +86,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <div className="fixed inset-0 z-[9999] bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.015] mix-blend-overlay pointer-events-none" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
         {children}
-        <AIChatbot />
         <WhatsAppButton />
       </body>
     </html>

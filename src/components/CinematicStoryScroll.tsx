@@ -64,8 +64,8 @@ const FlowArrow = () => (
   </svg>
 );
 
-/** Minimal neural mesh — 5-node graph */
-const NeuralMesh = () => (
+/** Abstract design nodes */
+const DesignNodes = () => (
   <svg width="52" height="52" viewBox="0 0 52 52" fill="none" aria-hidden
     className="inline-block align-middle shrink-0">
     {/* Edges */}
@@ -137,33 +137,33 @@ const story: Story[] = [
   { k: "gap",    size: 32                                  },
   { k: "glyph",  el: <FlowArrow />,      parallaxFactor: 0.6 },
   { k: "gap",    size: 32                                  },
-  { k: "phrase", text: "scalable",       weight: "light"  },
+  { k: "phrase", text: "bold",            weight: "light"  },
   { k: "gap",    size: 12                                  },
-  { k: "phrase", text: "digital",        weight: "bold"   },
+  { k: "phrase", text: "brands",          weight: "bold"   },
   { k: "gap",    size: 12                                  },
-  { k: "phrase", text: "experiences",    weight: "bold"   },
+  { k: "phrase", text: "that stand out",  weight: "bold"   },
   { k: "gap",    size: 56                                  },
   { k: "glyph",  el: <NodeDot />,        parallaxFactor: 0.4 },
   { k: "gap",    size: 56                                  },
-  { k: "phrase", text: "powered by",     weight: "light"  },
+  { k: "phrase", text: "with",            weight: "light"  },
   { k: "gap",    size: 16                                  },
-  { k: "glyph",  el: <NeuralMesh />,     parallaxFactor: 0.55 },
+  { k: "glyph",  el: <DesignNodes />,    parallaxFactor: 0.55 },
   { k: "gap",    size: 16                                  },
-  { k: "phrase", text: "AI",             weight: "accent" },
+  { k: "phrase", text: "graphic design", weight: "accent" },
   { k: "gap",    size: 48                                  },
   { k: "glyph",  el: <VelocityMark />,   parallaxFactor: 0.5 },
   { k: "gap",    size: 48                                  },
-  { k: "phrase", text: "creativity",     weight: "bold"   },
+  { k: "phrase", text: "websites",       weight: "bold"   },
   { k: "gap",    size: 16                                  },
   { k: "glyph",  el: <NodeDot size={6} color="#a855f7" />, parallaxFactor: 0.3 },
   { k: "gap",    size: 16                                  },
-  { k: "phrase", text: "strategy",       weight: "bold"   },
+  { k: "phrase", text: "and content",    weight: "bold"   },
   { k: "gap",    size: 56                                  },
   { k: "glyph",  el: <FlowArrow />,      parallaxFactor: 0.65 },
   { k: "gap",    size: 56                                  },
-  { k: "phrase", text: "and modern",     weight: "light"  },
+  { k: "phrase", text: "through thoughtful", weight: "light"  },
   { k: "gap",    size: 12                                  },
-  { k: "phrase", text: "development",    weight: "bold"   },
+  { k: "phrase", text: "digital marketing", weight: "bold" },
   { k: "gap",    size: 48                                  },
   { k: "glyph",  el: <CodeBracket />,    parallaxFactor: 0.45 },
   { k: "gap",    size: 48                                  },
@@ -173,7 +173,7 @@ const story: Story[] = [
   { k: "gap",    size: 48                                  },
   { k: "glyph",  el: <StarAccent />,     parallaxFactor: 0.4 },
   { k: "gap",    size: 48                                  },
-  { k: "phrase", text: "grow faster",    weight: "bold"   },
+  { k: "phrase", text: "grow with confidence", weight: "bold" },
   { k: "gap",    size: 32                                  },
   { k: "glyph",  el: <NodeDot size={8} color="#22d3ee" />, parallaxFactor: 0.35 },
   { k: "gap",    size: 32                                  },

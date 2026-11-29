@@ -1,30 +1,31 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Cpu, LayoutTemplate, Smartphone, Database, Megaphone, GraduationCap } from "lucide-react";
+import { Palette, LayoutTemplate, Smartphone, Megaphone, Share2, Search } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import TiltCard from "./TiltCard";
 import TextDecode from "./TextDecode";
 
 
 const services = [
-  { title: "AI Voice & Sales Systems", icon: Cpu },
-  { title: "Custom Web Development", icon: LayoutTemplate },
-  { title: "Mobile App Platforms", icon: Smartphone },
-  { title: "CRM / ERP Automation", icon: Database },
-  { title: "Lead Generation Engines", icon: Megaphone },
-  { title: "AI Strategy & Consulting", icon: GraduationCap },
+  { title: "Graphic Design & Branding", description: "Memorable visual identities and creative assets for every channel.", href: "/services/graphic-design", icon: Palette },
+  { title: "Web Design & Development", description: "Responsive websites that bring your brand and ideas online.", href: "/services/web-development", icon: LayoutTemplate },
+  { title: "UI/UX & Product Design", description: "Clear, intuitive experiences for websites, apps, and digital products.", href: "/services/ui-ux-design", icon: Smartphone },
+  { title: "Digital Marketing", description: "Thoughtful campaigns that connect your brand with the right audience.", href: "/services/digital-marketing", icon: Megaphone },
+  { title: "Social Media & Content", description: "Consistent content and channel-ready creative for your brand.", href: "/services/social-media-content", icon: Share2 },
+  { title: "Search Engine Optimization", description: "Useful improvements that help people discover your website.", href: "/services/seo", icon: Search },
 ];
 
 export default function Services() {
   return (
     <section id="services" className="py-32 bg-transparent relative border-t border-white/5 overflow-hidden">
 
-      {/* Ambient Robotic Hand Background */}
+      {/* Subtle web design imagery */}
       <div className="absolute right-0 top-0 bottom-0 w-1/2 z-0 pointer-events-none opacity-20 mix-blend-screen img-reveal">
         <Image
-          src="/services_ai.png"
-          alt="AI Robotic Hand"
+          src="/images/services/web-development.webp"
+          alt="Web design project in progress"
           fill
           className="object-cover object-right"
         />
@@ -40,7 +41,7 @@ export default function Services() {
           className="mb-20 text-center"
         >
           <h2 className="text-[40px] md:text-[56px] font-medium text-white leading-[1.1] mb-6">
-            <TextDecode text="What We Build" />
+            <TextDecode text="Digital Services That Move Your Brand Forward" />
           </h2>
           <div className="w-[60px] h-[2px] bg-accent-electric mx-auto"></div>
         </motion.div>
@@ -63,9 +64,10 @@ export default function Services() {
                   e.currentTarget.style.setProperty("--gx", `${x}px`);
                   e.currentTarget.style.setProperty("--gy", `${y}px`);
                 }}
-                className="group cursor-pointer scroll-skew card-lift"
+                className="group cursor-pointer card-lift"
               >
-                <TiltCard className="p-10 relative overflow-hidden">
+                <TiltCard className="p-8 md:p-10 relative overflow-hidden">
+                  <Link href={service.href} className="relative z-10 block rounded-2xl text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-electric">
                   {/* Mouse-tracking spotlight Glow Effect */}
                   <div
                     className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
@@ -84,7 +86,10 @@ export default function Services() {
                       <Icon size={28} className="text-white/70 group-hover:text-accent-electric transition-colors" />
                     </div>
                     <h3 className="text-xl font-medium text-white tracking-wide">{service.title}</h3>
+                    <p className="mt-3 max-w-xs text-sm leading-relaxed text-white/50">{service.description}</p>
+                    <span className="mt-6 text-sm font-medium text-accent-electric">Explore service</span>
                   </div>
+                  </Link>
                 </TiltCard>
               </motion.div>
             );

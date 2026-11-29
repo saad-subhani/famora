@@ -1,100 +1,96 @@
 "use client";
 
 import { motion } from "framer-motion";
-import TextDecode from "./TextDecode";
+import Image from "next/image";
 
-const cards = [
-  "Brand Strategy",
-  "Digital Campaigns",
-  "Web Experiences",
-  "Content Creation",
-  "Growth Marketing",
-  "Creative Technology",
+const processSteps = [
+  {
+    number: "01",
+    title: "Understand the brief",
+    description: "We get to know your business, audience, goals, and what success should look like.",
+  },
+  {
+    number: "02",
+    title: "Set a clear direction",
+    description: "We shape the strategy, structure, and creative direction before the making begins.",
+  },
+  {
+    number: "03",
+    title: "Design and build",
+    description: "We create your brand, website, or campaign with regular feedback along the way.",
+  },
+  {
+    number: "04",
+    title: "Refine and deliver",
+    description: "We polish the details together and prepare the final work for launch and everyday use.",
+  },
 ];
 
 export default function About() {
   return (
-    <section id="about" className="py-32 bg-transparent relative overflow-hidden">
-      <div className="container mx-auto px-6 max-w-7xl">
-        <div className="flex flex-col lg:flex-row items-center gap-20">
+    <section id="about" className="relative overflow-hidden border-t border-white/5 py-24 md:py-32">
+      <div className="container mx-auto grid max-w-7xl gap-16 px-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-24">
+        <div className="lg:sticky lg:top-28 lg:self-start">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.65, ease: "easeOut" }}
+          >
+            <p className="mb-5 text-sm font-semibold uppercase tracking-[0.22em] text-accent-electric">
+              How we work
+            </p>
+            <h2 className="mb-6 text-4xl font-medium leading-tight text-white md:text-5xl">
+              Good work starts with a clear process.
+            </h2>
+            <p className="mb-9 max-w-xl text-lg leading-relaxed text-white/60">
+              Famora is a digital creative studio in Islamabad. We bring brand identity, graphic design, web development, and digital marketing together to help businesses show up with confidence.
+            </p>
+          </motion.div>
 
-          {/* Left Column */}
-          <div className="lg:w-1/2">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: false, margin: "-100px" }}
-            >
-              <h2 className="text-[40px] md:text-[56px] font-medium text-white leading-[1.1] mb-8"
-                  style={{
-                    backgroundImage: "linear-gradient(180deg, #FFFFFF 0%, rgba(255,255,255,0.6) 100%)",
-                    WebkitBackgroundClip: "text",
-                    WebkitTextFillColor: "transparent",
-                  }}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.7, delay: 0.1, ease: "easeOut" }}
+            className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-white/10 bg-white/5"
+          >
+            <Image
+              src="/images/about-studio.webp"
+              alt="Creative team collaborating on a digital design project"
+              fill
+              sizes="(max-width: 1024px) 100vw, 42vw"
+              className="object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
+            <p className="absolute bottom-6 left-6 text-sm font-medium tracking-wide text-white/90">
+              Thoughtful from first sketch to final launch
+            </p>
+          </motion.div>
+        </div>
+
+        <div className="relative">
+          <div aria-hidden="true" className="absolute bottom-8 left-[23px] top-8 w-px bg-gradient-to-b from-accent-electric/70 via-white/15 to-transparent md:left-[27px]" />
+          <div className="space-y-5">
+            {processSteps.map((step, index) => (
+              <motion.article
+                key={step.number}
+                initial={{ opacity: 0, x: 18 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 0.35 }}
+                transition={{ duration: 0.55, delay: index * 0.08, ease: "easeOut" }}
+                className="relative grid grid-cols-[48px_1fr] gap-5 rounded-2xl border border-white/10 bg-white/[0.025] p-5 md:grid-cols-[56px_1fr] md:gap-7 md:p-7"
               >
-                <TextDecode text="Make your brand impossible to ignore" />
-              </h2>
-              <p className="text-[16px] md:text-[18px] text-white/60 leading-relaxed max-w-[520px]">
-                Famora Marketing is a creative agency based in Pakistan, working with ambitious brands everywhere. We bring strategy, design, and digital craft together to create distinctive identities and experiences that help businesses grow.
-              </p>
-            </motion.div>
-          </div>
-
-          {/* Right Column: Floating Cards & Interactive 3D Model */}
-          <div className="lg:w-1/2 relative w-full h-auto lg:h-[500px] flex flex-col items-center justify-center">
-
-            {/* Spline Model Container */}
-            <div className="relative w-full h-[350px] md:h-[400px] lg:h-full lg:absolute lg:inset-0 z-0">
-              <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: false }}
-                transition={{ duration: 1.2, ease: "easeOut" }}
-                className="w-full h-full"
-              >
-                <div className="w-full h-full rounded-3xl overflow-hidden border border-white/5 opacity-80 mix-blend-screen mask-radial-fade">
-                  <iframe
-                    src='https://my.spline.design/abstractcore-25c28ec2cb58ab4db1277a0279d46c43/'
-                    frameBorder='0'
-                    width='100%'
-                    height='100%'
-                    title="Interactive 3D Abstract Core"
-                  ></iframe>
+                <span className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full border border-accent-electric/40 bg-[#050505] text-sm font-semibold text-accent-electric md:h-14 md:w-14">
+                  {step.number}
+                </span>
+                <div className="py-1">
+                  <h3 className="mb-2 text-xl font-medium text-white md:text-2xl">{step.title}</h3>
+                  <p className="max-w-xl leading-relaxed text-white/55">{step.description}</p>
                 </div>
-              </motion.div>
-              {/* Decorative background glow */}
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] bg-accent-electric/10 rounded-full blur-[100px] pointer-events-none"></div>
-            </div>
-
-            {/* Responsive floating cards */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:block gap-4 w-full mt-8 lg:mt-0 relative z-10 lg:w-full lg:h-full">
-              {cards.map((card, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, x: 50, y: i % 2 === 0 ? 50 : -50 }}
-                  whileInView={{ opacity: 1, x: 0, y: 0 }}
-                  viewport={{ once: false, margin: "-50px" }}
-                  transition={{
-                    duration: 0.8,
-                    delay: i * 0.1,
-                    type: "spring",
-                    stiffness: 50
-                  }}
-                  whileHover={{ scale: 1.05, zIndex: 10 }}
-                  className="static lg:absolute bg-[#050505]/80 backdrop-blur-md border border-white/10 px-4 py-4 rounded-xl shadow-2xl flex items-center justify-center text-center select-none w-full lg:w-[200px] xl:w-[220px]"
-                  style={{
-                    top: `${(i % 3) * 30}%`,
-                    left: `${Math.floor(i / 3) * 48}%`,
-                    marginTop: i > 2 ? '40px' : '0'
-                  }}
-                >
-                  <span className="text-white font-medium tracking-wide text-sm md:text-base">{card}</span>
-                </motion.div>
-              ))}
-            </div>
-
+              </motion.article>
+            ))}
           </div>
-
         </div>
       </div>
     </section>

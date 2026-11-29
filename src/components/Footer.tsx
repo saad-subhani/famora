@@ -5,7 +5,7 @@ import { ArrowUpRight } from "lucide-react";
 const footerLinks = [
   { label: "About", href: "/#about" },
   { label: "Services", href: "/#services" },
-  { label: "Case studies", href: "/resources/case-studies" },
+  { label: "Our work", href: "/#portfolio" },
   { label: "Contact", href: "/#contact" },
 ];
 
@@ -26,7 +26,7 @@ export default function Footer() {
               />
             </Link>
             <p className="max-w-[270px] text-sm leading-relaxed text-white/50">
-              Creative thinking, thoughtful technology, and digital experiences that help ambitious brands grow.
+              We create thoughtful brands, digital experiences, and creative work to help ambitious businesses grow.
             </p>
           </div>
 
@@ -47,10 +47,10 @@ export default function Footer() {
             <h4 className="mb-5 font-medium text-white">Services</h4>
             <ul className="space-y-3">
               {[
-                { label: "AI automation", href: "/services/ai-automation" },
+                { label: "Graphic design", href: "/services/graphic-design" },
+                { label: "Brand identity", href: "/services/brand-identity" },
                 { label: "Web development", href: "/services/web-development" },
-                { label: "Brand and digital strategy", href: "/services/consulting" },
-                { label: "All services", href: "/#services" },
+                { label: "Digital marketing", href: "/services/digital-marketing" },
               ].map((link) => (
                 <li key={link.label}>
                   <Link href={link.href} className="text-sm text-white/50 transition-colors hover:text-white">

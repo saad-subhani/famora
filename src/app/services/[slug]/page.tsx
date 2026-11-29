@@ -30,7 +30,7 @@ export default function ServicesPage({ params }: { params: { slug: string } }) {
   return (
     <>
       <Navbar />
-      <DynamicPageTemplate data={data} category="Services" />
+      <DynamicPageTemplate data={data} />
       <Footer />
     </>
   );

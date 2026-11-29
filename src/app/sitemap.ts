@@ -1,38 +1,21 @@
-import { MetadataRoute } from 'next';
-import { servicesData, solutionsData, resourcesData } from '@/data/pages';
-import { caseStudiesData } from '@/data/case-studies';
+import type { MetadataRoute } from "next";
+import { servicesData } from "@/data/pages";
+
+const baseUrl = "https://famora-ruby.vercel.app";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://famora-ruby.vercel.app';
-
-  // Create mapping of slug to category
-  const allPages: Record<string, string> = {
-    ...Object.keys(servicesData).reduce((acc, key) => ({ ...acc, [key]: 'services' }), {}),
-    ...Object.keys(solutionsData).reduce((acc, key) => ({ ...acc, [key]: 'solutions' }), {}),
-    ...Object.keys(resourcesData).reduce((acc, key) => ({ ...acc, [key]: 'resources' }), {}),
-    ...Object.keys(caseStudiesData).reduce((acc, key) => ({ ...acc, [key]: 'resources/case-studies' }), {}),
-  };
-
-  const dynamicRoutes = Object.keys(allPages).map((slug) => ({
-    url: `${baseUrl}/${allPages[slug]}/${slug}`,
+  const staticRoutes = ["", "/get-started", "/privacy-policy", "/terms-of-service"].map((path) => ({
+    url: `${baseUrl}${path}`,
     lastModified: new Date(),
-    changeFrequency: 'weekly' as const,
+    changeFrequency: path ? ("monthly" as const) : ("weekly" as const),
+    priority: path ? 0.8 : 1,
+  }));
+  const serviceRoutes = Object.keys(servicesData).map((slug) => ({
+    url: `${baseUrl}/services/${slug}`,
+    lastModified: new Date(),
+    changeFrequency: "monthly" as const,
     priority: 0.8,
   }));
 
-  return [
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: 'daily',
-      priority: 1,
-    },
-    {
-      url: `${baseUrl}/get-started`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.9,
-    },
-    ...dynamicRoutes,
-  ];
+  return [...staticRoutes, ...serviceRoutes];
 }

@@ -2,111 +2,121 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowUpRight, Filter, Globe, Cpu, Smartphone, Layout, Paintbrush } from "lucide-react";
-import Image from "next/image";
+import { Globe, Smartphone, Layout, Paintbrush, Megaphone, Palette } from "lucide-react";
+import Link from "next/link";
 
-const categories = ["All", "Websites", "AI Tools", "Dashboards", "Apps", "Branding"];
+const categories = ["All", "Websites", "Branding", "Graphic Design", "Social Media", "Digital Marketing"];
 
 const projects = [
   {
     id: 1,
-    title: "ScaleCRM Platform",
-    category: "Dashboards",
-    summary: "Custom CRM built for a real estate agency with automated lead tracking.",
-    metric: "300% ROI",
-    metricLabel: "in first 90 days",
+    title: "A Distinctive Brand Identity",
+    category: "Branding",
+    summary: "A cohesive visual system with a logo, palette, typography, and reusable brand assets.",
+    metric: "Brand identity",
+    metricLabel: "Strategy + design",
+    href: "/services/brand-identity",
     imageGrad: "from-blue-600/40 to-indigo-900/60",
-    icon: Layout
+    icon: Palette
   },
   {
     id: 2,
-    title: "Aura Fashion Store",
+    title: "A Better Web Presence",
     category: "Websites",
-    summary: "Headless Shopify build with predictive AI product recommendations.",
-    metric: "+45%",
-    metricLabel: "Conversion Rate",
+    summary: "A responsive business website planned around clear page flows and useful content.",
+    metric: "Web design",
+    metricLabel: "Design + development",
+    href: "/services/web-development",
     imageGrad: "from-purple-600/40 to-pink-900/60",
     icon: Globe
   },
   {
     id: 3,
-    title: "SupportAgent AI",
-    category: "AI Tools",
-    summary: "Custom LLM trained on company docs to handle tier-1 support tickets.",
-    metric: "10,000+",
-    metricLabel: "Tickets deflected",
+    title: "Campaign Graphics",
+    category: "Graphic Design",
+    summary: "A set of campaign-ready graphics and visual assets for digital channels.",
+    metric: "Graphic design",
+    metricLabel: "Campaign creative",
+    href: "/services/graphic-design",
     imageGrad: "from-emerald-600/40 to-green-900/60",
-    icon: Cpu
+    icon: Paintbrush
   },
   {
     id: 4,
-    title: "FinTrack Mobile",
-    category: "Apps",
-    summary: "Cross-platform finance management app with real-time analytics.",
-    metric: "50K+",
-    metricLabel: "Active Users",
+    title: "A Storefront Made to Shop",
+    category: "Websites",
+    summary: "A polished online store that makes product discovery and checkout feel simple.",
+    metric: "E-commerce",
+    metricLabel: "Web experience",
+    href: "/services/ecommerce",
     imageGrad: "from-orange-600/40 to-red-900/60",
     icon: Smartphone
   },
   {
     id: 5,
-    title: "Nexus Brand Identity",
-    category: "Branding",
-    summary: "Complete rebranding, logo design, and digital asset library for a B2B SaaS.",
-    metric: "Award",
-    metricLabel: "Winning Design",
+    title: "The Social Edit",
+    category: "Social Media",
+    summary: "An on-brand content direction with a flexible set of graphics and templates.",
+    metric: "Social content",
+    metricLabel: "Creative direction",
+    href: "/services/social-media-content",
     imageGrad: "from-zinc-600/40 to-slate-900/60",
-    icon: Paintbrush
+    icon: Megaphone
   },
   {
     id: 6,
-    title: "AutoDoc Generator",
-    category: "AI Tools",
-    summary: "Internal tool that generates compliance reports from unstructured data.",
-    metric: "40 hrs",
-    metricLabel: "Saved weekly",
+    title: "A Digital Campaign",
+    category: "Digital Marketing",
+    summary: "A focused campaign plan with channel-ready creative shaped around a clear goal.",
+    metric: "Digital marketing",
+    metricLabel: "Campaign planning",
+    href: "/services/digital-marketing",
     imageGrad: "from-teal-600/40 to-emerald-900/60",
-    icon: Cpu
+    icon: Megaphone
   },
   {
     id: 7,
-    title: "Healthcare Portal",
+    title: "A Clearer Customer Journey",
     category: "Websites",
-    summary: "Secure, HIPAA-compliant patient portal with telemedicine integration.",
-    metric: "Zero",
-    metricLabel: "Downtime",
+    summary: "A service website organized to help visitors find information and get in touch.",
+    metric: "Website design",
+    metricLabel: "Structure + content",
+    href: "/services/web-development",
     imageGrad: "from-cyan-600/40 to-blue-900/60",
     icon: Globe
   },
   {
     id: 8,
-    title: "Sales Analytics Board",
-    category: "Dashboards",
-    summary: "Real-time pipeline visibility pulling data from Salesforce and HubSpot.",
-    metric: "$2M+",
-    metricLabel: "Pipeline managed",
+    title: "A Visual Content System",
+    category: "Graphic Design",
+    summary: "A reusable visual language for campaigns, presentations, and digital materials.",
+    metric: "Visual design",
+    metricLabel: "Reusable assets",
+    href: "/services/graphic-design",
     imageGrad: "from-rose-600/40 to-red-900/60",
     icon: Layout
   },
   {
     id: 9,
-    title: "FitLife App",
-    category: "Apps",
-    summary: "Fitness tracking app featuring AI-generated personalized workout plans.",
-    metric: "4.9/5",
-    metricLabel: "App Store Rating",
+    title: "A More Useful Mobile Experience",
+    category: "Websites",
+    summary: "A mobile-first website experience with focused navigation and clear calls to action.",
+    metric: "Responsive design",
+    metricLabel: "Mobile + desktop",
+    href: "/services/web-development",
     imageGrad: "from-yellow-600/40 to-orange-900/60",
     icon: Smartphone
   },
   {
     id: 10,
-    title: "Elevate Startup Kit",
-    category: "Branding",
-    summary: "Pitch deck design, web design, and visual identity for a seed-stage startup.",
-    metric: "$5M",
-    metricLabel: "Seed Raised",
+    title: "A Campaign Landing Page",
+    category: "Websites",
+    summary: "A focused landing page that brings a campaign message, visuals, and next step together.",
+    metric: "Landing page",
+    metricLabel: "Design + development",
+    href: "/services/web-development",
     imageGrad: "from-indigo-600/40 to-purple-900/60",
-    icon: Paintbrush
+    icon: Layout
   }
 ];
 
@@ -130,13 +140,13 @@ export default function Portfolio() {
             className="max-w-2xl"
           >
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-accent-electric text-sm font-medium mb-6">
-              Built for Real Businesses
+              What we do
             </div>
             <h2 className="text-4xl md:text-5xl font-medium text-white mb-6 scroll-reveal-text">
-              Proof of Concept
+              Digital Services, Made with Purpose
             </h2>
             <p className="text-lg text-white/50">
-              We don't just teach. We build production-grade software and automation systems for companies across the globe.
+              Explore a few ways we can support your next brand, website, or digital campaign.
             </p>
           </motion.div>
 
@@ -175,48 +185,19 @@ export default function Portfolio() {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.9 }}
                 transition={{ duration: 0.4 }}
+                whileHover={{ y: -5 }}
                 key={project.id}
-                data-cursor="VIEW"
-                onMouseMove={(e) => {
-                  const rect = e.currentTarget.getBoundingClientRect();
-                  const x = (e.clientX - rect.left) / rect.width - 0.5;
-                  const y = (e.clientY - rect.top) / rect.height - 0.5;
-                  e.currentTarget.style.setProperty("--mx", `${x * -35}px`);
-                  e.currentTarget.style.setProperty("--my", `${y * -35}px`);
-                  e.currentTarget.style.setProperty("--rx", `${y * 10}deg`);
-                  e.currentTarget.style.setProperty("--ry", `${x * -10}deg`);
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.setProperty("--mx", "0px");
-                  e.currentTarget.style.setProperty("--my", "0px");
-                  e.currentTarget.style.setProperty("--rx", "0deg");
-                  e.currentTarget.style.setProperty("--ry", "0deg");
-                }}
-                style={{
-                  transform: "perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg))",
-                  transformStyle: "preserve-3d",
-                  transition: "transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.5s ease",
-                  willChange: "transform",
-                }}
-                className="group relative bg-[#060606] border border-white/10 rounded-3xl overflow-hidden h-[400px] cursor-pointer scroll-skew"
+                className="group relative h-[400px] overflow-hidden rounded-3xl border border-white/10 bg-[#060606]"
               >
-                {/* Background Image/Gradient with Parallax translation */}
+                {/* Background color shifts independently from the card motion */}
                 <div
-                  className={`absolute inset-0 bg-gradient-to-br ${project.imageGrad} opacity-40 group-hover:opacity-80`}
-                  style={{
-                    transform: "translate(var(--mx, 0px), var(--my, 0px)) scale(1.15)",
-                    transition: "transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.5s ease",
-                    willChange: "transform",
-                  }}
+                  className={`absolute inset-0 bg-gradient-to-br ${project.imageGrad} scale-105 opacity-40 transition duration-500 group-hover:scale-110 group-hover:opacity-75`}
                 ></div>
 
                 {/* Overlay gradient to ensure text readability */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black via-black/85 to-black/20 group-hover:from-black group-hover:via-black/90 group-hover:to-black/40 transition-colors duration-500"></div>
 
-                <div
-                  className="absolute inset-0 p-8 flex flex-col justify-end z-10"
-                  style={{ transform: "translateZ(30px)", transformStyle: "preserve-3d" }}
-                >
+                <div className="absolute inset-0 z-10 flex flex-col justify-end p-8">
 
                   {/* Top Category Badge */}
                   <div className="absolute top-6 left-6 px-3 py-1.5 rounded-full bg-black/55 backdrop-blur-md border border-white/10 text-xs font-medium text-white/80 flex items-center gap-2">
@@ -240,9 +221,9 @@ export default function Portfolio() {
                         <div className="text-white/40 text-xs uppercase tracking-wider">{project.metricLabel}</div>
                       </div>
 
-                      <button className="w-10 h-10 rounded-full bg-white text-black flex items-center justify-center hover:bg-accent-electric transition-colors hover:scale-110 active:scale-95 duration-300 shadow-[0_0_20px_rgba(255,255,255,0.2)]">
-                        <ArrowUpRight size={20} />
-                      </button>
+                      <Link href={project.href} className="text-sm font-medium text-white transition-colors hover:text-accent-electric focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-electric">
+                        Explore service
+                      </Link>
                     </div>
                   </div>
                 </div>

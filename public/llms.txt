@@ -1,10 +1,21 @@
 # Famora Marketing
 
-> Famora Marketing is a Pakistan-based creative agency working with brands worldwide.
+> Famora Marketing is an Islamabad-based digital creative studio working with brands worldwide.
 
-Famora brings strategy, design, and digital craft together to create distinctive brands and experiences. Services include brand strategy, digital design, website development, content, marketing, and creative technology.
+Famora creates websites, brand identities, graphic design, social media content, and digital marketing for businesses.
+
+## Services
+
+- Web design and development
+- Graphic design and brand identity
+- UI/UX and product design
+- Digital marketing and SEO
+- Social media and content
+- E-commerce websites
 
 ## Contact
 
 - Email: hello@famoramarketing.com
+- Phone and WhatsApp: +92 302 1052228
+- Address: House 20, Street 10, F-8/3, Islamabad, Pakistan
 - Project enquiries: https://famora-ruby.vercel.app/get-started

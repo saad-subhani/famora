@@ -45,7 +45,7 @@ export default function TermsOfServicePage() {
               <li>All registration information you submit will be true, accurate, current, and complete.</li>
               <li>You will maintain the accuracy of such information and promptly update it as necessary.</li>
               <li>You have the legal capacity and you agree to comply with these Terms of Service.</li>
-              <li>You will not access the Site through automated or non-human means (e.g., scraping), unless permitted by us in writing.</li>
+              <li>You will not use the Site in a way that disrupts its availability or security.</li>
               <li>You will not use the Site or our Services for any illegal or unauthorized purpose.</li>
             </ul>
           </section>

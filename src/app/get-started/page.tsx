@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { CheckCircle2, ShieldCheck, Zap, Clock } from "lucide-react";
+import { CheckCircle2, Palette, Zap, Clock } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import MagneticButton from "@/components/MagneticButton";
@@ -70,7 +70,7 @@ export default function GetStartedPage() {
               <div className="flex items-center gap-2 rounded-full bg-accent-electric/10 border border-accent-electric/20 px-4 py-1.5 mb-6 w-fit">
                 <Zap size={14} className="text-accent-electric" />
                 <span className="text-xs font-semibold text-accent-electric uppercase tracking-wider">
-                  New project enquiry
+                  Start a project
                 </span>
               </div>
 
@@ -78,7 +78,7 @@ export default function GetStartedPage() {
                 Tell us about your next project
               </h1>
               <p className="text-white/60 mb-10 text-base md:text-lg max-w-2xl leading-relaxed">
-                Share a little about your brand, your goals, and what you would like to build. The Famora team will follow up to explore the right next steps.
+                Tell us what you are looking for, from a new website or brand identity to graphic design and digital marketing.
               </p>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10 pb-8 border-b border-white/10">
@@ -91,7 +91,7 @@ export default function GetStartedPage() {
                   <span>Creative built around you</span>
                 </div>
                 <div className="flex items-center gap-3 text-sm text-white/70">
-                  <ShieldCheck size={18} className="text-accent-electric shrink-0" />
+                  <Palette size={18} className="text-accent-electric shrink-0" />
                   <span>Clear collaboration</span>
                 </div>
               </div>
@@ -130,12 +130,15 @@ export default function GetStartedPage() {
                       className="w-full bg-black border border-white/10 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-accent-electric transition-colors appearance-none cursor-pointer"
                     >
                       <option value="">Select a service</option>
-                      <option value="Brand Strategy & Identity">Brand strategy &amp; identity</option>
+                      <option value="Brand Identity">Brand identity</option>
+                      <option value="Graphic Design">Graphic design</option>
+                      <option value="Website Design & Development">Website design &amp; development</option>
+                      <option value="UI/UX & Product Design">UI/UX &amp; product design</option>
                       <option value="Digital Marketing">Digital marketing</option>
-                      <option value="Website & Digital Experience">Website &amp; digital experience</option>
-                      <option value="Content & Social Media">Content &amp; social media</option>
-                      <option value="Marketing Automation">Marketing automation</option>
-                      <option value="Custom System / Other">Other (tell us more below)</option>
+                      <option value="Social Media & Content">Social media &amp; content</option>
+                      <option value="SEO">SEO</option>
+                      <option value="E-commerce Website">E-commerce website</option>
+                      <option value="Other">Other (tell us more below)</option>
                     </select>
                   </div>
                   <div className="space-y-2">
@@ -151,21 +154,21 @@ export default function GetStartedPage() {
                       <option value="Starter project">Starter project</option>
                       <option value="Growth project">Growth project</option>
                       <option value="Large-scale project">Large-scale project</option>
-                      <option value="Custom Budget / Flexible">Custom Budget / Flexible (To be discussed)</option>
+                      <option value="To be discussed">To be discussed</option>
                     </select>
                   </div>
                 </div>
 
                 {/* Conditional Custom Field Inputs */}
-                {(selectedService === "Custom System / Other" || selectedBudget === "Custom Budget / Flexible") && (
+                {(selectedService === "Other" || selectedBudget === "To be discussed") && (
                   <motion.div
                     initial={{ opacity: 0, y: -10 }}
                     animate={{ opacity: 1, y: 0 }}
                     className="grid grid-cols-1 md:grid-cols-2 gap-6 bg-accent-electric/5 p-4 rounded-2xl border border-accent-electric/20"
                   >
-                    {selectedService === "Custom System / Other" && (
+                    {selectedService === "Other" && (
                       <div className="space-y-2 col-span-1">
-                        <label className="text-sm font-medium text-accent-electric">Custom System Details *</label>
+                        <label className="text-sm font-medium text-accent-electric">Other project details *</label>
                         <input
                           required
                           name="customServiceDetails"
@@ -175,15 +178,15 @@ export default function GetStartedPage() {
                         />
                       </div>
                     )}
-                    {selectedBudget === "Custom Budget / Flexible" && (
+                    {selectedBudget === "To be discussed" && (
                       <div className="space-y-2 col-span-1">
-                        <label className="text-sm font-medium text-accent-electric">Custom Budget Details *</label>
+                        <label className="text-sm font-medium text-accent-electric">Scope or timing details *</label>
                         <input
                           required
                           name="customBudgetDetails"
                           type="text"
                           className="w-full bg-black border border-accent-electric/40 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-accent-electric"
-                          placeholder="Add any budget context that may help"
+                          placeholder="Add any scope or timing details that may help"
                         />
                       </div>
                     )}

@@ -2,273 +2,145 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { CheckCircle2, ArrowLeft, ChevronDown, Quote } from "lucide-react";
+import { ChevronDown } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import MagneticButton from "./MagneticButton";
-import { PageContent } from "@/data/pages";
-import { usePathname } from "next/navigation";
+import type { PageContent } from "@/data/pages";
 
-export default function DynamicPageTemplate({ data, category }: { data: PageContent, category: string }) {
-  const pathname = usePathname();
+export default function DynamicPageTemplate({ data }: { data: PageContent }) {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
-  if (!data) {
-    return (
-      <div className="min-h-screen bg-transparent flex items-center justify-center text-white">
-        <h2>Page not found.</h2>
-      </div>
-    );
-  }
-
   return (
-    <main className="min-h-screen bg-transparent pt-32 pb-24 font-general relative overflow-hidden">
+    <main className="relative min-h-screen overflow-hidden bg-transparent pb-24 pt-36 font-general">
+      <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-0 -z-10 h-[500px] w-[800px] -translate-x-1/2 rounded-full bg-accent-electric/10 blur-[150px]" />
 
-      {/* Ambient glowing background */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[500px] bg-accent-electric/10 blur-[150px] rounded-full mix-blend-screen pointer-events-none -z-10"></div>
-
-      <div className="container mx-auto px-6 max-w-5xl relative z-10">
-
-        {/* Breadcrumbs */}
+      <div className="container mx-auto max-w-7xl px-6">
         <motion.div
-          initial={{ opacity: 0, y: -10 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          className="flex items-center gap-2 text-white/40 text-sm mb-12 uppercase tracking-widest font-medium"
+          transition={{ duration: 0.5 }}
+          className="mb-12 text-sm font-medium uppercase tracking-widest text-white/40"
         >
-          <Link href="/" className="hover:text-white transition-colors">Home</Link>
-          <span>/</span>
-          <Link href={`/#${category.toLowerCase()}`} className="hover:text-white transition-colors">{category}</Link>
-          <span>/</span>
+          <Link href="/" className="transition-colors hover:text-white">Home</Link>
+          <span className="px-3">/</span>
+          <Link href="/#services" className="transition-colors hover:text-white">Services</Link>
+          <span className="px-3">/</span>
           <span className="text-accent-electric">{data.title}</span>
         </motion.div>
 
-        {/* Hero Section */}
-        <div className={`mb-24 flex flex-col ${data.imageUrl ? 'lg:flex-row lg:items-center lg:justify-between' : ''} gap-12`}>
-
+        <div className={`mb-24 grid items-center gap-12 ${data.imageUrl ? "lg:grid-cols-[1.05fr_0.95fr]" : ""}`}>
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className={`max-w-3xl ${data.imageUrl ? 'lg:max-w-2xl' : ''}`}
+            transition={{ duration: 0.65, ease: "easeOut" }}
+            className="max-w-3xl"
           >
-            <Link href="/" className="inline-flex items-center gap-2 text-white/50 hover:text-white mb-8 transition-colors">
-              <ArrowLeft size={16} />
-              <span>Back</span>
-            </Link>
-
-            <h1 className="text-[36px] sm:text-[48px] md:text-[64px] lg:text-[72px] font-medium text-white leading-[1.05] mb-6 tracking-tight"
-                style={{
-                  backgroundImage: "linear-gradient(180deg, #FFFFFF 0%, rgba(255,255,255,0.7) 100%)",
-                  WebkitBackgroundClip: "text",
-                  WebkitTextFillColor: "transparent",
-                }}
-            >
+            <p className="mb-5 text-sm font-semibold uppercase tracking-[0.2em] text-accent-electric">Famora digital services</p>
+            <h1 className="mb-6 text-4xl font-medium leading-[1.08] tracking-tight text-white sm:text-5xl md:text-6xl">
               {data.title}
             </h1>
-            <p className="text-xl md:text-2xl text-accent-electric font-medium mb-8">
-              {data.subtitle}
-            </p>
-            <p className="text-lg text-white/60 leading-relaxed mb-12">
-              {data.description}
-            </p>
-
+            <p className="mb-6 text-xl font-medium leading-relaxed text-accent-electric md:text-2xl">{data.subtitle}</p>
+            <p className="mb-9 text-lg leading-relaxed text-white/60">{data.description}</p>
             <MagneticButton>
               <Link
                 href="/get-started"
-                className="relative inline-flex items-center justify-center p-[1px] rounded-full overflow-hidden group bg-white/20 transition-all hover:bg-white/40 active:scale-95"
+                className="inline-flex items-center justify-center rounded-full bg-white px-8 py-4 text-base font-semibold text-black transition-colors hover:bg-accent-electric focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-electric"
               >
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[60%] h-[2px] bg-white opacity-60 blur-[3px] group-hover:opacity-100 transition-opacity"></div>
-                <div className="relative bg-white rounded-full px-[40px] py-[16px] h-full w-full flex items-center justify-center shadow-[0_0_30px_rgba(255,255,255,0.2)]">
-                  <span className="text-black text-[16px] font-medium tracking-wide">
-                    {category === "Training" ? "Enroll Now" : "Request Consultation"}
-                  </span>
-                </div>
+                Start a Project
               </Link>
             </MagneticButton>
           </motion.div>
 
           {data.imageUrl && (
             <motion.div
-              initial={{ opacity: 0, scale: 0.9, x: 30 }}
+              initial={{ opacity: 0, scale: 0.96, x: 20 }}
               animate={{ opacity: 1, scale: 1, x: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="lg:w-1/2 relative hidden md:block"
+              transition={{ duration: 0.75, delay: 0.1, ease: "easeOut" }}
+              className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-white/10 bg-white/5"
             >
-              {/* Decorative glows behind image */}
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3/4 h-3/4 bg-accent-electric/20 blur-[100px] rounded-full"></div>
-
-              <div className="relative rounded-3xl overflow-hidden border border-white/10 bg-[#050505] aspect-[4/3] group shadow-2xl">
-                <img
-                  src={data.imageUrl}
-                  alt={data.title}
-                  className="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
-                />
-                <div className="absolute inset-0 border border-white/5 rounded-3xl pointer-events-none"></div>
-                <div className="absolute inset-0 shadow-[inset_0_0_80px_rgba(0,0,0,0.8)] pointer-events-none"></div>
-              </div>
+              <Image src={data.imageUrl} alt={data.title} fill sizes="(max-width: 1024px) 100vw, 45vw" className="object-cover" priority />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/35 to-transparent" />
             </motion.div>
           )}
-
         </div>
 
-        {/* Dynamic Content Sections */}
-        <div className="space-y-16">
-
-          {/* Features Grid */}
-          {data.features && (
-            <motion.div
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: false, margin: "-100px" }}
-              transition={{ duration: 0.6 }}
-              className="bg-[#050505] border border-white/10 rounded-3xl p-8 md:p-12 relative overflow-hidden"
-            >
-              <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[150px] bg-accent-electric/5 blur-[80px] pointer-events-none"></div>
-              <h3 className="text-3xl font-medium text-white mb-10">What's Included</h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-y-6 gap-x-12 relative z-10">
-                {data.features.map((feature, i) => (
-                  <div key={i} className="flex items-start gap-4">
-                    <CheckCircle2 size={24} className="text-accent-electric shrink-0 mt-1" />
-                    <span className="text-white/80 font-medium text-lg leading-relaxed">{feature}</span>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
-          )}
-
-          {/* Workflow / Process Steps */}
-          {data.workflowSteps && (
-            <motion.div
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: false, margin: "-100px" }}
-              transition={{ duration: 0.6 }}
-            >
-              <h3 className="text-3xl font-medium text-white mb-10">How We Build It</h3>
-              <div className="space-y-6">
-                {data.workflowSteps.map((step, i) => (
-                  <div key={i} className="bg-white/5 border border-white/10 p-6 rounded-2xl flex gap-6 hover:border-accent-electric/30 transition-colors">
-                    <div className="w-12 h-12 rounded-full bg-accent-electric/10 text-accent-electric flex items-center justify-center font-bold text-xl shrink-0">
-                      {i + 1}
-                    </div>
-                    <div>
-                      <h4 className="text-xl font-medium text-white mb-2">{step.title}</h4>
-                      <p className="text-white/60">{step.desc}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
-          )}
-
-          {/* Modules (For Training) */}
-          {data.modules && (
-            <motion.div
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: false, margin: "-100px" }}
-              transition={{ duration: 0.6 }}
-            >
-              <h3 className="text-3xl font-medium text-white mb-10">Curriculum Breakdown</h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {data.modules.map((mod, i) => (
-                  <div key={i} className="bg-[#050505] border border-white/10 p-8 rounded-3xl">
-                    <h4 className="text-lg font-medium text-accent-electric mb-2">{mod.title}</h4>
-                    <p className="text-white/70">{mod.desc}</p>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
-          )}
-
-          {/* Testimonials */}
-          {data.testimonials && (
-            <motion.div
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: false, margin: "-100px" }}
-              transition={{ duration: 0.6 }}
-            >
-              <h3 className="text-3xl font-medium text-white mb-10">Real Results</h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {data.testimonials.map((t, i) => (
-                  <div key={i} className="bg-[#050505] border border-white/10 p-8 rounded-3xl relative">
-                    <Quote className="text-white/5 absolute top-6 right-6 w-12 h-12" />
-                    <p className="text-white/80 text-lg italic mb-6 relative z-10">"{t.review}"</p>
-                    <div className="flex items-center gap-4">
-                      <div className="w-10 h-10 rounded-full bg-gradient-to-br from-accent-electric to-blue-600 flex items-center justify-center font-bold text-black">
-                        {t.name.charAt(0)}
-                      </div>
-                      <div>
-                        <div className="text-white font-medium">{t.name}</div>
-                        <div className="text-white/50 text-sm">{t.role}</div>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
-          )}
-
-          {/* FAQs */}
-          {data.faqs && (
-            <motion.div
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: false, margin: "-100px" }}
-              transition={{ duration: 0.6 }}
-            >
-              <h3 className="text-3xl font-medium text-white mb-10">Frequently Asked Questions</h3>
-              <div className="space-y-4">
-                {data.faqs.map((faq, i) => (
-                  <div
-                    key={i}
-                    className={`border ${openFaq === i ? 'border-accent-electric bg-accent-electric/5' : 'border-white/10 bg-[#050505]'} rounded-2xl overflow-hidden transition-all duration-300`}
-                  >
-                    <button
-                      className="w-full px-6 py-5 flex items-center justify-between text-left"
-                      onClick={() => setOpenFaq(openFaq === i ? null : i)}
-                    >
-                      <span className={`font-medium text-lg ${openFaq === i ? 'text-accent-electric' : 'text-white'}`}>{faq.q}</span>
-                      <ChevronDown className={`transition-transform duration-300 ${openFaq === i ? 'rotate-180 text-accent-electric' : 'text-white/40'}`} />
-                    </button>
-                    <div
-                      className="overflow-hidden transition-all duration-300 ease-in-out"
-                      style={{ maxHeight: openFaq === i ? '200px' : '0', opacity: openFaq === i ? 1 : 0 }}
-                    >
-                      <div className="px-6 pb-6 text-white/60 leading-relaxed">
-                        {faq.a}
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
-          )}
-
-          {/* Pricing CTA Box */}
-          {data.pricing && (
-            <motion.div
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: false, margin: "-100px" }}
-              transition={{ duration: 0.6 }}
-              className="mt-16 p-8 md:p-12 border border-white/10 rounded-3xl bg-white/5 flex flex-col md:flex-row items-center justify-between gap-8"
-            >
-              <div>
-                <span className="text-white/50 text-sm uppercase tracking-widest font-bold block mb-2">Investment</span>
-                <span className="text-4xl font-medium text-white">{data.pricing}</span>
-              </div>
-              <MagneticButton>
-                <Link
-                  href="/get-started"
-                  className="px-8 py-4 rounded-full border border-accent-electric bg-accent-electric/10 text-accent-electric font-medium hover:bg-accent-electric hover:text-black transition-colors"
+        <div className="grid gap-20">
+          <motion.section
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.55 }}
+            aria-labelledby="service-includes"
+          >
+            <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-accent-electric">What we do</p>
+            <h2 id="service-includes" className="mb-9 text-3xl font-medium text-white md:text-4xl">A thoughtful approach, made for your goals.</h2>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {data.features.map((feature, index) => (
+                <motion.div
+                  key={feature}
+                  initial={{ opacity: 0, y: 14 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{ duration: 0.4, delay: index * 0.05 }}
+                  className="rounded-2xl border border-white/10 bg-white/[0.025] p-6 text-white/75"
                 >
-                  Apply Now
-                </Link>
-              </MagneticButton>
-            </motion.div>
+                  {feature}
+                </motion.div>
+              ))}
+            </div>
+          </motion.section>
+
+          {data.workflowSteps && (
+            <section aria-labelledby="service-process">
+              <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-accent-electric">Our process</p>
+              <h2 id="service-process" className="mb-9 text-3xl font-medium text-white md:text-4xl">A clear path from brief to delivery.</h2>
+              <div className="relative grid gap-5 md:grid-cols-2">
+                {data.workflowSteps.map((step, index) => (
+                  <motion.article
+                    key={step.title}
+                    initial={{ opacity: 0, y: 18 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.25 }}
+                    transition={{ duration: 0.5, delay: index * 0.06 }}
+                    className="rounded-2xl border border-white/10 bg-[#050505] p-7 md:p-8"
+                  >
+                    <span className="mb-5 inline-flex h-10 w-10 items-center justify-center rounded-full border border-accent-electric/40 text-sm font-semibold text-accent-electric">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <h3 className="mb-2 text-xl font-medium text-white">{step.title}</h3>
+                    <p className="leading-relaxed text-white/55">{step.desc}</p>
+                  </motion.article>
+                ))}
+              </div>
+            </section>
           )}
 
+          {data.faqs && (
+            <section aria-labelledby="service-faqs">
+              <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-accent-electric">Common questions</p>
+              <h2 id="service-faqs" className="mb-9 text-3xl font-medium text-white md:text-4xl">Frequently asked questions</h2>
+              <div className="space-y-3">
+                {data.faqs.map((faq, index) => {
+                  const isOpen = openFaq === index;
+                  return (
+                    <div key={faq.q} className={`overflow-hidden rounded-2xl border transition-colors ${isOpen ? "border-accent-electric/40 bg-accent-electric/5" : "border-white/10 bg-[#050505]"}`}>
+                      <button
+                        type="button"
+                        className="flex w-full items-center justify-between gap-6 px-6 py-5 text-left"
+                        aria-expanded={isOpen}
+                        onClick={() => setOpenFaq(isOpen ? null : index)}
+                      >
+                        <span className="text-lg font-medium text-white">{faq.q}</span>
+                        <ChevronDown aria-hidden="true" className={`shrink-0 text-white/50 transition-transform ${isOpen ? "rotate-180" : ""}`} />
+                      </button>
+                      {isOpen && <p className="px-6 pb-6 leading-relaxed text-white/60">{faq.a}</p>}
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+          )}
         </div>
       </div>
     </main>

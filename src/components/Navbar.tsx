@@ -1,12 +1,11 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { ChevronDown, Menu, X, ArrowRight, Search } from "lucide-react";
+import { ChevronDown, Menu, X, ArrowRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import AISearchModal from "./AISearchModal";
 import MagneticButton from "./MagneticButton";
 
 const navItems = [
@@ -14,32 +13,24 @@ const navItems = [
     title: "Services",
     href: "/#services",
     dropdown: [
-      { title: "AI Voice Receptionists", href: "/services/ai-automation" },
-      { title: "Real Estate AI Systems", href: "/solutions/lead-generation" },
-      { title: "Custom Web Development", href: "/services/web-development" },
-      { title: "Mobile App Development", href: "/services/app-development" },
-      { title: "CRM / ERP Automation", href: "/services/crm-erp" },
-      { title: "AI Strategy & Consulting", href: "/services/consulting" }
+      { title: "Web Design & Development", href: "/services/web-development" },
+      { title: "Graphic Design", href: "/services/graphic-design" },
+      { title: "Brand Identity", href: "/services/brand-identity" },
+      { title: "UI/UX & Product Design", href: "/services/ui-ux-design" },
+      { title: "Digital Marketing", href: "/services/digital-marketing" },
+      { title: "Social Media & Content", href: "/services/social-media-content" },
+      { title: "SEO", href: "/services/seo" },
+      { title: "E-commerce Websites", href: "/services/ecommerce" }
     ]
   },
   {
-    title: "Solutions",
-    href: "/#solutions",
+    title: "Our Work",
+    href: "/#portfolio",
     dropdown: [
-      { title: "Business Process Automation", href: "/solutions/business-automation" },
-      { title: "Lead Generation Engines", href: "/solutions/lead-generation" },
-      { title: "Custom AI Chatbots", href: "/solutions/chatbots" },
-      { title: "Autonomous AI Agents", href: "/solutions/ai-agents" },
-      { title: "E-commerce AI Scale", href: "/solutions/ecommerce-growth" }
-    ]
-  },
-  {
-    title: "Case Studies",
-    href: "/resources/case-studies",
-    dropdown: [
-      { title: "Healthcare Voice Receptionist", href: "/resources/case-studies/ai-hospital-receptionist" },
-      { title: "Live AI System Demos", href: "/#demos" },
-      { title: "All Client Impact Reports", href: "/resources/case-studies" }
+      { title: "Featured work", href: "/#portfolio" },
+      { title: "Brand identity", href: "/services/brand-identity" },
+      { title: "Websites", href: "/services/web-development" },
+      { title: "Graphic design", href: "/services/graphic-design" }
     ]
   },
   {
@@ -48,8 +39,8 @@ const navItems = [
     dropdown: [
       { title: "About Famora", href: "/#about" },
       { title: "Our Approach", href: "/#about" },
-      { title: "Systems FAQ", href: "/#faq" },
-      { title: "Contact Support", href: "/resources/support" }
+      { title: "FAQs", href: "/#faq" },
+      { title: "Contact", href: "/#contact" }
     ]
   }
 ];
@@ -58,7 +49,6 @@ export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
-  const [searchOpen, setSearchOpen] = useState(false);
   const pathname = usePathname();
 
   useEffect(() => {
@@ -139,7 +129,7 @@ export default function Navbar() {
                           ))}
                         </div>
                         <div className="bg-white/5 p-4 border-t border-white/5">
-                          <span className="text-[11px] text-white/40 uppercase tracking-widest font-bold">Premium Multi-Page Ecosystem</span>
+                          <span className="text-[11px] text-white/40 uppercase tracking-widest font-bold">Creative services for growing brands</span>
                         </div>
                       </motion.div>
                     )}
@@ -150,17 +140,8 @@ export default function Navbar() {
           </nav>
         </div>
 
-        {/* Right Side: Actions (Search + Get Started) */}
+        {/* Right Side: Project enquiry */}
         <div className="hidden md:flex items-center gap-6">
-          <MagneticButton>
-            <button
-              onClick={() => setSearchOpen(true)}
-              className="w-10 h-10 rounded-full flex items-center justify-center text-white/50 hover:text-accent-electric hover:bg-white/5 border border-transparent hover:border-white/10 transition-all group"
-            >
-              <Search size={18} className="group-hover:scale-110 transition-transform" />
-            </button>
-          </MagneticButton>
-
           <MagneticButton>
             <Link
               href="/get-started"
@@ -183,8 +164,6 @@ export default function Navbar() {
         </button>
 
       </div>
-
-      <AISearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
 
       {/* Fullscreen Mobile Menu Panel */}
       <AnimatePresence>

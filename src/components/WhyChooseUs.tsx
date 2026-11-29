@@ -3,12 +3,12 @@
 import { motion } from "framer-motion";
 
 const reasons = [
-  "Sub-800ms Latency",
-  "Seamless CRM Integration",
-  "HIPAA / SOC-2 Compliant",
-  "14-Day Rapid Deployment",
-  "99.9% Autonomous Uptime",
-  "24/7 SLA Engineering"
+  "Strategy-led creative",
+  "Custom web design",
+  "Distinctive brand identity",
+  "Mobile-friendly websites",
+  "Content made for your audience",
+  "A collaborative process"
 ];
 
 export default function WhyChooseUs() {
@@ -23,7 +23,7 @@ export default function WhyChooseUs() {
           className="mb-20 text-center"
         >
           <h2 className="text-[40px] md:text-[56px] font-medium text-white leading-[1.1]">
-            Why Businesses Choose<br/>Famora Marketing
+            Why Brands Choose<br/>Famora Marketing
           </h2>
         </motion.div>
 

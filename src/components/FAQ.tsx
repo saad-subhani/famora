@@ -6,89 +6,86 @@ import { Plus, Minus } from "lucide-react";
 
 const faqs = [
   {
-    q: "Can your AI agents integrate with our existing CRM (Salesforce, HubSpot, Zoho, LeadSquared)?",
-    a: "Yes. We build custom headless integrations using n8n and REST/GraphQL APIs. Your AI agents will read, qualify, and update leads in real-time directly inside your existing CRM with zero data latency."
+    q: "What digital services does Famora offer?",
+    a: "We work across web development, graphic design, brand identity, UI/UX, social media content, SEO, and digital marketing.",
   },
   {
-    q: "What is the response latency of your AI Voice Receptionists?",
-    a: "Our AI Voice Receptionists achieve sub-800ms latency—indistinguishable from a human operator. They handle natural interruptions, complex real estate inquiries, and calendar booking seamlessly."
+    q: "Can you design and build a complete website?",
+    a: "Yes. We can help with the site structure, visual design, development, responsive layouts, and launch support.",
   },
   {
-    q: "How secure is our company and customer data?",
-    a: "We implement HIPAA, SOC-2, and GDPR-compliant data masking and encryption. Your sensitive customer records and proprietary business data remain fully protected and are never trained on public models."
+    q: "What is included in graphic design and branding?",
+    a: "Projects can include logo design, visual identity, brand guidelines, campaign graphics, and digital assets, depending on your needs.",
   },
   {
-    q: "How long does a custom AI automation project take to deploy?",
-    a: "Standard AI Voice & CRM Automation systems are deployed within 7 to 14 business days. Enterprise-wide custom integrations take 3 to 4 weeks, including stress testing and team onboarding."
+    q: "Do you create social media content?",
+    a: "Yes. We can shape a content direction and create on-brand graphics and campaign assets for your channels.",
   },
   {
-    q: "Do we need an in-house technical team to manage the system once built?",
-    a: "No. We build fully autonomous, self-healing systems and provide ongoing SLA monitoring, maintenance, and 24/7 technical support so your team can focus on closing deals."
+    q: "How much does a project cost?",
+    a: "Pricing depends on the scope, deliverables, and timeline. Share a few details and we will prepare a tailored proposal.",
   },
   {
-    q: "Can we test the AI voice agent before deploying to production?",
-    a: "Absolutely. We set up a sandbox environment where you can place live phone calls to test intent parsing, interruption handling, and CRM logging before going live."
-  }
+    q: "Where is Famora based?",
+    a: "We are based in F-8/3, Islamabad, Pakistan, and work with brands worldwide.",
+  },
 ];
 
 export default function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="py-32 bg-transparent relative border-t border-white/5">
-      <div className="container mx-auto px-6 max-w-4xl">
-
+    <section id="faq" className="relative border-t border-white/5 bg-transparent py-32">
+      <div className="container mx-auto max-w-4xl px-6">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false }}
           className="mb-20 text-center"
         >
-          <h2 className="text-[40px] md:text-[56px] font-medium text-white leading-[1.1] mb-6">
-            Questions? We’ve Got Answers
+          <h2 className="mb-6 text-[40px] font-medium leading-[1.1] text-white md:text-[56px]">
+            Questions? We Have Answers
           </h2>
         </motion.div>
 
         <div className="space-y-4">
-          {faqs.map((faq, i) => (
+          {faqs.map((faq, index) => (
             <motion.div
-              key={i}
+              key={faq.q}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: false }}
-              transition={{ delay: i * 0.1 }}
-              className="border border-white/10 bg-[#050505] rounded-xl overflow-hidden transition-colors hover:border-white/20"
+              transition={{ delay: index * 0.1 }}
+              className="overflow-hidden rounded-xl border border-white/10 bg-[#050505] transition-colors hover:border-white/20"
             >
               <button
-                className="w-full flex items-center justify-between p-6 text-left"
-                onClick={() => setOpenIndex(openIndex === i ? null : i)}
+                className="flex w-full items-center justify-between p-6 text-left"
+                onClick={() => setOpenIndex(openIndex === index ? null : index)}
+                aria-expanded={openIndex === index}
               >
-                <span className={`text-lg font-medium transition-colors ${openIndex === i ? 'text-accent-electric' : 'text-white'}`}>
+                <span className={`text-lg font-medium transition-colors ${openIndex === index ? "text-accent-electric" : "text-white"}`}>
                   {faq.q}
                 </span>
                 <span className="text-white/50">
-                  {openIndex === i ? <Minus size={20} className="text-accent-electric" /> : <Plus size={20} />}
+                  {openIndex === index ? <Minus size={20} className="text-accent-electric" /> : <Plus size={20} />}
                 </span>
               </button>
 
               <AnimatePresence>
-                {openIndex === i && (
+                {openIndex === index && (
                   <motion.div
                     initial={{ height: 0, opacity: 0 }}
                     animate={{ height: "auto", opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
                     transition={{ duration: 0.3, ease: "easeInOut" }}
                   >
-                    <div className="px-6 pb-6 text-white/60 leading-relaxed">
-                      {faq.a}
-                    </div>
+                    <div className="px-6 pb-6 leading-relaxed text-white/60">{faq.a}</div>
                   </motion.div>
                 )}
               </AnimatePresence>
             </motion.div>
           ))}
         </div>
-
       </div>
     </section>
   );
