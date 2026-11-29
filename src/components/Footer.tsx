@@ -64,15 +64,22 @@ export default function Footer() {
           <div>
             <h4 className="mb-5 font-medium text-white">Say hello</h4>
             <a
+              href="tel:+923021052228"
+              className="mb-3 block text-sm text-white/60 transition-colors hover:text-white"
+            >
+              +92 302 1052228
+            </a>
+            <a
               href="mailto:hello@famoramarketing.com"
               className="group inline-flex items-center gap-2 text-sm text-white/60 transition-colors hover:text-white"
             >
               hello@famoramarketing.com
               <ArrowUpRight size={15} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </a>
-            <p className="mt-5 text-sm leading-relaxed text-white/40">
-              Based in Pakistan, working with brands everywhere.
-            </p>
+            <address className="mt-5 text-sm not-italic leading-relaxed text-white/40">
+              House 20, Street 10,<br />
+              F-8/3, Islamabad, Pakistan
+            </address>
           </div>
         </div>
 

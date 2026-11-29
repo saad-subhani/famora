@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Sora, Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import dynamic from "next/dynamic";
+import WhatsAppButton from "@/components/WhatsAppButton";
 
 const CustomCursor = dynamic(() => import("@/components/CustomCursor"), { ssr: false });
 const AIChatbot = dynamic(() => import("@/components/AIChatbot"), { ssr: false });
@@ -64,6 +65,13 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     url: siteUrl,
     logo: `${siteUrl}/images/famora-marketing.png`,
     email: "hello@famoramarketing.com",
+    telephone: "+923021052228",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "House 20, Street 10, F-8/3",
+      addressLocality: "Islamabad",
+      addressCountry: "PK",
+    },
     description: siteDescription,
     areaServed: "Worldwide",
   };
@@ -80,6 +88,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
         {children}
         <AIChatbot />
+        <WhatsAppButton />
       </body>
     </html>
   );
