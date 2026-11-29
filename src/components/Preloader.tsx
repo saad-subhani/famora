@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 
 export default function Preloader() {
@@ -43,7 +42,7 @@ export default function Preloader() {
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, scale: 1.1, filter: "blur(10px)" }}
           transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
-          className="fixed inset-0 z-[99999] bg-[#020202] flex flex-col items-center justify-center overflow-hidden"
+          className="fixed inset-0 z-[99999] bg-[#030817] flex flex-col items-center justify-center overflow-hidden"
         >
           {/* Ambient Glow */}
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-accent-electric/10 blur-[150px] rounded-full"></div>
@@ -77,22 +76,6 @@ export default function Preloader() {
 
             {/* Typography */}
             <div className="mt-12 text-center h-20">
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5 }}
-                className="mb-3 w-[220px] sm:w-[300px]"
-              >
-                <Image
-                  src="/images/famora-marketing.png"
-                  alt="Famora Marketing"
-                  width={1200}
-                  height={400}
-                  priority
-                  className="h-auto w-full object-contain"
-                />
-              </motion.div>
-
               <motion.div
                 initial={{ width: 0 }}
                 animate={{ width: "100%" }}

@@ -24,12 +24,12 @@ export default function InteractiveBackground() {
   }, [cursorX, cursorY]);
 
   return (
-    <div className="fixed inset-0 z-[-1] pointer-events-none overflow-hidden bg-[#030712]">
+    <div className="fixed inset-0 z-[-1] pointer-events-none overflow-hidden bg-[#030817]">
       {/* Interactive Mouse Glow */}
       <motion.div
         className="absolute rounded-full w-[600px] h-[600px] blur-[120px] opacity-20"
         style={{
-          background: "radial-gradient(circle, rgba(0, 240, 255, 0.4) 0%, rgba(138, 43, 226, 0.1) 50%, transparent 70%)",
+          background: "radial-gradient(circle, rgba(0, 66, 252, 0.42) 0%, rgba(0, 66, 252, 0.12) 50%, transparent 70%)",
           left: cursorXSpring,
           top: cursorYSpring,
           translateX: "-50%",

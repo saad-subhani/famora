@@ -167,7 +167,7 @@ export default function GetStartedPage() {
 
                 <button
                   disabled={isSubmitting}
-                  className="w-full py-4 rounded-xl bg-accent-electric text-black font-semibold text-base hover:bg-white transition-colors active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed mt-4 shadow-[0_0_20px_rgba(78,163,224,0.4)]"
+                  className="w-full py-4 rounded-xl bg-accent-electric text-black font-semibold text-base hover:bg-white transition-colors active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed mt-4 shadow-[0_0_20px_rgba(0,66,252,0.4)]"
                 >
                   {isSubmitting ? "Sending your enquiry..." : "Send Project Enquiry"}
                 </button>

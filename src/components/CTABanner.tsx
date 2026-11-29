@@ -25,7 +25,7 @@ export default function CTABanner() {
             opacity: [0.1, 0.3, 0.1],
           }}
           transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 2 }}
-          className="absolute -top-[20%] right-[10%] w-[500px] h-[500px] bg-blue-600/20 blur-[150px] rounded-full mix-blend-screen pointer-events-none"
+          className="absolute -top-[20%] right-[10%] w-[500px] h-[500px] bg-accent-electric/20 blur-[150px] rounded-full mix-blend-screen pointer-events-none"
         ></motion.div>
 
         {/* Elegant vignette and noise */}

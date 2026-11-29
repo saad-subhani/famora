@@ -35,7 +35,7 @@ export default function WhyChooseUs() {
             whileInView={{ scaleX: 1 }}
             transition={{ duration: 1.5, ease: "easeInOut" }}
             viewport={{ once: false }}
-            className="absolute top-1/2 left-0 right-0 h-[1px] bg-accent-electric -translate-y-1/2 origin-left hidden md:block z-0 shadow-[0_0_10px_rgba(78,163,224,0.5)]"
+            className="absolute top-1/2 left-0 right-0 h-[1px] bg-accent-electric -translate-y-1/2 origin-left hidden md:block z-0 shadow-[0_0_10px_rgba(0,66,252,0.5)]"
           ></motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-6 relative z-10">
@@ -49,7 +49,7 @@ export default function WhyChooseUs() {
                 className="bg-[#050505] border border-white/10 rounded-xl p-6 text-center flex items-center justify-center min-h-[140px] hover:bg-white/5 transition-colors shadow-2xl relative card-lift"
               >
                 {/* Dot connecting to line on desktop */}
-                <div className="absolute top-1/2 -translate-y-1/2 -left-[4px] w-[8px] h-[8px] bg-accent-electric rounded-full hidden lg:block opacity-0 md:opacity-100 shadow-[0_0_10px_rgba(78,163,224,0.8)]"></div>
+                <div className="absolute top-1/2 -translate-y-1/2 -left-[4px] w-[8px] h-[8px] bg-accent-electric rounded-full hidden lg:block opacity-0 md:opacity-100 shadow-[0_0_10px_rgba(0,66,252,0.8)]"></div>
 
                 <span className="text-white/80 font-medium text-[15px]">{reason}</span>
               </motion.div>

@@ -114,7 +114,7 @@ export default function Hero() {
           <MagneticButton>
             <Link
               href="/get-started"
-              className="relative inline-flex items-center justify-center p-[0.6px] rounded-full overflow-hidden group bg-accent-electric/40 hover:bg-accent-electric/70 transition-all shadow-[0_0_25px_rgba(78,163,224,0.3)] active:scale-95"
+              className="relative inline-flex items-center justify-center p-[0.6px] rounded-full overflow-hidden group bg-accent-electric/40 hover:bg-accent-electric/70 transition-all shadow-[0_0_25px_rgba(0,66,252,0.3)] active:scale-95"
             >
               <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[50%] h-[3px] bg-white opacity-80 blur-[4px] group-hover:opacity-100 group-hover:w-[80%] transition-all duration-300"></div>
 

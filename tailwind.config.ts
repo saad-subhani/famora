@@ -24,8 +24,8 @@ const config: Config = {
         general: ['var(--font-plus-jakarta-sans)', 'sans-serif'],
       },
       boxShadow: {
-        'glow': '0 0 10px rgba(78, 163, 224, 0.1)',
-        'glow-strong': '0 0 20px rgba(78, 163, 224, 0.2)',
+        'glow': '0 0 10px rgba(0, 66, 252, 0.1)',
+        'glow-strong': '0 0 20px rgba(0, 66, 252, 0.2)',
         '3d': '0 10px 30px -10px rgba(0, 0, 0, 0.3)',
       },
       animation: {

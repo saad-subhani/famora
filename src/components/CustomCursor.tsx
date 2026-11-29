@@ -66,7 +66,7 @@ export default function CustomCursor() {
       gsap.to(cursorRingRef.current, {
         scale: 1,
         backgroundColor: "transparent",
-        borderColor: "rgba(78, 163, 224, 1)", // brand accent electric
+        borderColor: "rgba(0, 66, 252, 1)", // Famora logo blue
         duration: 0.25,
         ease: "power2.out"
       });
@@ -85,8 +85,8 @@ export default function CustomCursor() {
       gsap.to(cursorRingRef.current, {
         width: 80,
         height: 80,
-        backgroundColor: "rgba(3, 7, 18, 0.8)", // deep brand dark
-        borderColor: "rgba(78, 163, 224, 0.4)", // transparent glow
+        backgroundColor: "rgba(3, 8, 23, 0.8)", // deep brand dark
+        borderColor: "rgba(0, 66, 252, 0.4)", // transparent logo-blue glow
         borderRadius: "50%",
         borderWidth: "1.5px",
         backdropFilter: "blur(4px)",
@@ -115,7 +115,7 @@ export default function CustomCursor() {
         width: 40,
         height: 40,
         backgroundColor: "transparent",
-        borderColor: "rgba(78, 163, 224, 1)",
+        borderColor: "rgba(0, 66, 252, 1)",
         borderWidth: "1.5px",
         backdropFilter: "none",
         duration: 0.3,
@@ -200,7 +200,7 @@ export default function CustomCursor() {
         ref={cursorRingRef}
         className="fixed top-0 left-0 w-10 h-10 border-[1.5px] border-accent-electric rounded-full pointer-events-none z-[99998] mix-blend-difference flex items-center justify-center overflow-hidden"
         style={{
-          boxShadow: "0 0 15px rgba(78, 163, 224, 0.15)",
+          boxShadow: "0 0 15px rgba(0, 66, 252, 0.15)",
         }}
       >
         <span

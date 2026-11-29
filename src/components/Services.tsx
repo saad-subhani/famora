@@ -72,7 +72,7 @@ export default function Services() {
                   <div
                     className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
                     style={{
-                      background: "radial-gradient(circle 120px at var(--gx, 50%) var(--gy, 50%), rgba(78, 163, 224, 0.18), transparent 80%)",
+                      background: "radial-gradient(circle 120px at var(--gx, 50%) var(--gy, 50%), rgba(0, 66, 252, 0.18), transparent 80%)",
                       mixBlendMode: "screen",
                       willChange: "background"
                     }}

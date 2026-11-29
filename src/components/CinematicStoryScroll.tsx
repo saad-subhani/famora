@@ -25,7 +25,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 // Each is self-contained, aria-hidden, uses the site palette.
 
 /** Minimal glowing node — acts like a full-stop */
-const NodeDot = ({ size = 10, color = "#4EA3E0" }: { size?: number; color?: string }) => (
+const NodeDot = ({ size = 10, color = "#0042FC" }: { size?: number; color?: string }) => (
   <svg
     width={size * 3}
     height={size * 3}
@@ -52,13 +52,13 @@ const FlowArrow = () => (
       strokeLinecap="round"
     />
     {/* Arrowhead */}
-    <path d="M88 10 L100 16 L88 22" stroke="#4EA3E0" strokeWidth="1.2"
+    <path d="M88 10 L100 16 L88 22" stroke="#0042FC" strokeWidth="1.2"
       fill="none" strokeLinecap="round" strokeLinejoin="round" />
     <defs>
       <linearGradient id="fa-g" x1="0" y1="0" x2="100" y2="0" gradientUnits="userSpaceOnUse">
-        <stop offset="0%"   stopColor="#4EA3E0" stopOpacity="0.05" />
-        <stop offset="50%"  stopColor="#4EA3E0" stopOpacity="0.9"  />
-        <stop offset="100%" stopColor="#a855f7" stopOpacity="0.05" />
+        <stop offset="0%"   stopColor="#0042FC" stopOpacity="0.05" />
+        <stop offset="50%"  stopColor="#0042FC" stopOpacity="0.9"  />
+        <stop offset="100%" stopColor="#7292FF" stopOpacity="0.05" />
       </linearGradient>
     </defs>
   </svg>
@@ -75,17 +75,17 @@ const DesignNodes = () => (
       [6, 26, 46, 26],
     ].map(([x1, y1, x2, y2], i) => (
       <line key={i} x1={x1} y1={y1} x2={x2} y2={y2}
-        stroke="#4EA3E0" strokeOpacity="0.25" strokeWidth="0.8" />
+        stroke="#0042FC" strokeOpacity="0.25" strokeWidth="0.8" />
     ))}
     {/* Nodes */}
     {[[26, 6], [6, 26], [46, 26], [26, 46]].map(([cx, cy], i) => (
       <circle key={i} cx={cx} cy={cy} r="2.5"
-        fill={["#4EA3E0","#a855f7","#22d3ee","#4EA3E0"][i]}
+        fill={["#0042FC", "#7292FF", "#356BFF", "#0042FC"][i]}
         fillOpacity="0.85" />
     ))}
     {/* Core */}
-    <circle cx="26" cy="26" r="5" fill="#4EA3E0" fillOpacity="0.12" />
-    <circle cx="26" cy="26" r="2" fill="#4EA3E0" />
+    <circle cx="26" cy="26" r="5" fill="#0042FC" fillOpacity="0.12" />
+    <circle cx="26" cy="26" r="2" fill="#0042FC" />
   </svg>
 );
 
@@ -93,9 +93,9 @@ const DesignNodes = () => (
 const VelocityMark = () => (
   <svg width="48" height="28" viewBox="0 0 48 28" fill="none" aria-hidden
     className="inline-block align-middle shrink-0">
-    <line x1="0" y1="7"  x2="38" y2="7"  stroke="#4EA3E0" strokeWidth="1.1" strokeLinecap="round" strokeOpacity="0.6" />
+    <line x1="0" y1="7"  x2="38" y2="7"  stroke="#0042FC" strokeWidth="1.1" strokeLinecap="round" strokeOpacity="0.6" />
     <line x1="0" y1="14" x2="48" y2="14" stroke="white"   strokeWidth="0.7" strokeLinecap="round" strokeOpacity="0.18" />
-    <line x1="0" y1="21" x2="30" y2="21" stroke="#a855f7" strokeWidth="1.1" strokeLinecap="round" strokeOpacity="0.5" />
+    <line x1="0" y1="21" x2="30" y2="21" stroke="#7292FF" strokeWidth="1.1" strokeLinecap="round" strokeOpacity="0.5" />
   </svg>
 );
 
@@ -108,7 +108,7 @@ const StarAccent = () => (
     <defs>
       <radialGradient id="st-g" cx="50%" cy="50%" r="50%">
         <stop offset="0%"   stopColor="#ffffff" stopOpacity="0.9" />
-        <stop offset="100%" stopColor="#4EA3E0" stopOpacity="0.2" />
+        <stop offset="100%" stopColor="#0042FC" stopOpacity="0.2" />
       </radialGradient>
     </defs>
   </svg>
@@ -118,7 +118,7 @@ const StarAccent = () => (
 const CodeBracket = () => (
   <svg width="28" height="36" viewBox="0 0 28 36" fill="none" aria-hidden
     className="inline-block align-middle shrink-0">
-    <path d="M18 2 L8 18 L18 34" stroke="#4EA3E0" strokeWidth="1.5"
+    <path d="M18 2 L8 18 L18 34" stroke="#0042FC" strokeWidth="1.5"
       fill="none" strokeLinecap="round" strokeLinejoin="round" strokeOpacity="0.6" />
   </svg>
 );
@@ -155,7 +155,7 @@ const story: Story[] = [
   { k: "gap",    size: 48                                  },
   { k: "phrase", text: "websites",       weight: "bold"   },
   { k: "gap",    size: 16                                  },
-  { k: "glyph",  el: <NodeDot size={6} color="#a855f7" />, parallaxFactor: 0.3 },
+  { k: "glyph",  el: <NodeDot size={6} color="#7292FF" />, parallaxFactor: 0.3 },
   { k: "gap",    size: 16                                  },
   { k: "phrase", text: "and content",    weight: "bold"   },
   { k: "gap",    size: 56                                  },
@@ -175,7 +175,7 @@ const story: Story[] = [
   { k: "gap",    size: 48                                  },
   { k: "phrase", text: "grow with confidence", weight: "bold" },
   { k: "gap",    size: 32                                  },
-  { k: "glyph",  el: <NodeDot size={8} color="#22d3ee" />, parallaxFactor: 0.35 },
+  { k: "glyph",  el: <NodeDot size={8} color="#356BFF" />, parallaxFactor: 0.35 },
   { k: "gap",    size: 32                                  },
   { k: "phrase", text: "together",       weight: "accent" },
   { k: "gap",    size: 80                                  },
@@ -185,7 +185,7 @@ const story: Story[] = [
 const weightClass: Record<string, string> = {
   bold:   "font-semibold text-white/90",
   light:  "font-light text-white/40",
-  accent: "font-semibold text-transparent bg-clip-text bg-gradient-to-r from-[#4EA3E0] to-[#a855f7]",
+  accent: "font-semibold text-transparent bg-clip-text bg-gradient-to-r from-[#0042FC] to-[#7292FF]",
 };
 
 // ─── Component ───────────────────────────────────────────────
@@ -305,7 +305,7 @@ export default function CinematicStoryScroll() {
     <section
       ref={sectionRef}
       aria-label="Our story"
-      className="relative w-full h-auto py-24 md:py-0 md:h-screen flex items-center justify-center bg-[#030712] border-t border-b border-white/5 overflow-hidden"
+      className="relative w-full h-auto py-24 md:py-0 md:h-screen flex items-center justify-center bg-[#030817] border-t border-b border-white/5 overflow-hidden"
     >
       {/* ── Ambient light bloom ── */}
       <div
@@ -316,7 +316,7 @@ export default function CinematicStoryScroll() {
           transform:  "translate(-50%, -50%)",
           width:      "900px",
           height:     "300px",
-          background: "radial-gradient(ellipse at center, rgba(78,163,224,0.05) 0%, transparent 65%)",
+          background: "radial-gradient(ellipse at center, rgba(0,66,252,0.08) 0%, transparent 65%)",
           pointerEvents: "none",
         }}
       />
@@ -328,7 +328,7 @@ export default function CinematicStoryScroll() {
           position: "absolute", inset: 0, zIndex: 10,
           pointerEvents: "none",
           background:
-            "linear-gradient(to right, #030712 0%, transparent 6%, transparent 94%, #030712 100%)",
+            "linear-gradient(to right, #030817 0%, transparent 6%, transparent 94%, #030817 100%)",
         }}
         className="hidden md:block"
       />
@@ -388,7 +388,7 @@ export default function CinematicStoryScroll() {
                   // Accent gets gradient via inline style (bg-clip doesn't work inline)
                   ...(isAccent
                     ? {
-                        background: "linear-gradient(90deg, #4EA3E0, #a855f7)",
+                        background: "linear-gradient(90deg, #0042FC, #7292FF)",
                         WebkitBackgroundClip: "text",
                         WebkitTextFillColor: "transparent",
                         backgroundClip: "text",
@@ -400,7 +400,7 @@ export default function CinematicStoryScroll() {
                       }),
                   fontFamily: "inherit",
                   textShadow: isBoldWeight
-                    ? "0 0 80px rgba(78,163,224,0.08)"
+                    ? "0 0 80px rgba(0,66,252,0.1)"
                     : "none",
                 }}
                 className="story-item text-center md:text-left whitespace-nowrap"
