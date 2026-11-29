@@ -13,7 +13,7 @@ export default function AboutSection() {
       <div className="pointer-events-none absolute -left-48 top-1/3 h-[28rem] w-[28rem] rounded-full bg-accent/10 blur-[150px]" />
 
       <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-6 lg:grid-cols-[0.92fr_1.08fr] lg:gap-20 lg:px-8">
-        <div>
+        <div data-reveal>
           <p className="mb-4 font-mono text-xs uppercase tracking-[0.3em] text-accent">
             About Famora
           </p>
@@ -47,7 +47,7 @@ export default function AboutSection() {
           </a>
         </div>
 
-        <div className="relative mx-auto w-full max-w-2xl">
+        <div className="relative mx-auto w-full max-w-2xl" data-reveal>
           <div className="absolute -inset-3 rounded-[1.75rem] border border-accent/20" />
           <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-white/10 bg-[#101b2a]">
             <Image

@@ -21,7 +21,7 @@ export default function SiteFrame({ children }: { children: ReactNode }) {
           transition: "opacity 0.5s ease",
         }}
       >
-        <SmoothScroll>
+        <SmoothScroll active={loaded}>
           <Navigation />
           <main>{children}</main>
           <Footer />

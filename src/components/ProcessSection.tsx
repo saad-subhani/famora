@@ -37,7 +37,7 @@ export default function ProcessSection() {
 
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="mb-12 flex flex-col justify-between gap-6 border-b border-white/10 pb-10 md:flex-row md:items-end lg:mb-16">
-          <div className="max-w-3xl">
+          <div className="max-w-3xl" data-reveal>
             <p className="mb-4 font-mono text-xs uppercase tracking-[0.3em] text-accent">
               How we work
             </p>
@@ -45,18 +45,18 @@ export default function ProcessSection() {
               Good work, made clear at every step.
             </h2>
           </div>
-          <p className="max-w-md text-sm leading-7 text-text/55 sm:text-base">
+          <p data-reveal className="max-w-md text-sm leading-7 text-text/55 sm:text-base">
             A close, practical partnership from the first conversation through
             launch and whatever you want to build next.
           </p>
         </div>
 
-        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4" data-reveal>
           {STEPS.map((step) => {
             const Icon = step.icon;
 
             return (
-              <article key={step.number} className="rounded-2xl border border-white/10 bg-black/20 p-6 sm:p-7">
+              <article data-reveal-item key={step.number} className="rounded-2xl border border-white/10 bg-black/20 p-6 sm:p-7">
                 <div className="mb-10 flex items-center justify-between">
                   <Icon className="text-accent" size={23} strokeWidth={1.6} />
                   <span className="font-mono text-xs tracking-widest text-white/30">{step.number}</span>

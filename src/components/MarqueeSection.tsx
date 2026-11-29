@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
+import { prefersReducedMotion } from "@/lib/utils";
 
 const ROW_1 = [
   { text: "Brand Strategy", accent: true },
@@ -27,24 +28,21 @@ function MarqueeRow({
   const trackRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!trackRef.current) return;
+    if (!trackRef.current || prefersReducedMotion()) return;
 
     const track = trackRef.current;
     const xFrom = direction === "left" ? 0 : -50;
     const xTo = direction === "left" ? -50 : 0;
+    const duration = window.matchMedia("(max-width: 767px)").matches ? 34 : 24;
 
     gsap.set(track, { xPercent: xFrom });
 
     const tween = gsap.to(track, {
       xPercent: xTo,
-      duration: 20,
+      duration,
       ease: "none",
       repeat: -1,
     });
-
-    // Store tween reference on the element for velocity modulation
-    (track as HTMLDivElement & { _marquee?: gsap.core.Tween })._marquee =
-      tween;
 
     return () => {
       tween.kill();
@@ -80,7 +78,7 @@ function MarqueeRow({
 
 export default function MarqueeSection() {
   return (
-    <section className="skew-section overflow-hidden py-16 md:py-24">
+    <section data-reveal className="overflow-hidden py-16 md:py-24">
       <MarqueeRow items={ROW_1} direction="left" />
       <MarqueeRow items={ROW_2} direction="right" />
     </section>

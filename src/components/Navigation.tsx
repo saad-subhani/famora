@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { ScrollToContext } from "@/components/SmoothScroll";
 
 const NAV_LINKS = [
   { label: "Home", href: "/#hero" },
@@ -20,6 +21,7 @@ export default function Navigation() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeLink, setActiveLink] = useState("#hero");
   const navRef = useRef<HTMLElement>(null);
+  const scrollTo = useContext(ScrollToContext);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -40,8 +42,20 @@ export default function Navigation() {
     }
 
     if (target.hash) {
-      const el = document.querySelector(target.hash);
-      if (el) el.scrollIntoView({ behavior: "smooth" });
+      const el = document.getElementById(
+        decodeURIComponent(target.hash.slice(1))
+      );
+      if (el) {
+        if (window.location.hash !== target.hash) {
+          window.history.pushState(
+            null,
+            "",
+            `${target.pathname}${target.search}${target.hash}`
+          );
+        }
+
+        scrollTo(el);
+      }
     }
   };
 

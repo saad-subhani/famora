@@ -13,7 +13,7 @@ export default function ServiceDetail({ service }: { service: Service }) {
         <div className="pointer-events-none absolute -right-48 top-32 h-[34rem] w-[34rem] rounded-full bg-accent/12 blur-[150px]" />
 
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-[0.88fr_1.12fr] lg:gap-16 lg:px-8">
-          <div>
+          <div data-reveal>
             <div className="mb-9 flex flex-wrap items-center gap-2 text-xs text-text/45">
               <Link href="/" className="transition-colors hover:text-white">Home</Link>
               <ChevronRight size={13} />
@@ -42,7 +42,7 @@ export default function ServiceDetail({ service }: { service: Service }) {
             </div>
           </div>
 
-          <div className="relative min-h-[350px] overflow-hidden rounded-2xl border border-white/10 bg-[#101b2a] sm:min-h-[470px]">
+          <div data-reveal className="relative min-h-[350px] overflow-hidden rounded-2xl border border-white/10 bg-[#101b2a] sm:min-h-[470px]">
             <Image
               src={service.image}
               alt={service.imageAlt}
@@ -67,13 +67,13 @@ export default function ServiceDetail({ service }: { service: Service }) {
 
       <section className="border-y border-white/10 bg-[#0d121b] py-20 sm:py-24">
         <div className="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20 lg:px-8">
-          <div>
+          <div data-reveal>
             <p className="mb-4 font-mono text-xs uppercase tracking-[0.3em] text-accent">What to expect</p>
             <h2 className="text-3xl font-bold leading-tight sm:text-4xl">Clear scope. Useful outcomes.</h2>
             <p className="mt-5 text-sm leading-7 text-text/55 sm:text-base">{service.goodFit}</p>
           </div>
 
-          <div className="grid gap-10 sm:grid-cols-2">
+          <div className="grid gap-10 sm:grid-cols-2" data-reveal>
             <div>
               <h3 className="mb-5 text-lg font-semibold">What we can work on</h3>
               <ul className="space-y-4">
@@ -102,7 +102,7 @@ export default function ServiceDetail({ service }: { service: Service }) {
 
       <section className="py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="mb-9 flex items-end justify-between gap-6">
+          <div className="mb-9 flex items-end justify-between gap-6" data-reveal>
             <div>
               <p className="mb-3 font-mono text-xs uppercase tracking-[0.3em] text-accent">Keep exploring</p>
               <h2 className="text-3xl font-bold sm:text-4xl">Related services</h2>
@@ -112,9 +112,9 @@ export default function ServiceDetail({ service }: { service: Service }) {
             </Link>
           </div>
 
-          <div className="grid gap-4 md:grid-cols-3">
+          <div className="grid gap-4 md:grid-cols-3" data-reveal>
             {relatedServices.map((item) => (
-              <Link key={item.slug} href={`/services/${item.slug}`} className="group overflow-hidden rounded-2xl border border-white/10 bg-white/[0.025] transition-colors hover:border-accent/40">
+              <Link data-reveal-item key={item.slug} href={`/services/${item.slug}`} className="group overflow-hidden rounded-2xl border border-white/10 bg-white/[0.025] transition-colors hover:border-accent/40">
                 <div className="relative h-48 overflow-hidden bg-[#101b2a]">
                   <Image src={item.image} alt={item.imageAlt} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#080b12]/60 to-transparent" />

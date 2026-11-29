@@ -12,7 +12,7 @@ export default function Feature08() {
 
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="mb-12 grid gap-8 border-b border-white/10 pb-10 md:grid-cols-[1fr_auto] md:items-end lg:mb-16">
-          <div className="max-w-3xl">
+          <div className="max-w-3xl" data-reveal>
             <p className="mb-4 font-mono text-xs uppercase tracking-[0.3em] text-accent">
               What we do
             </p>
@@ -29,13 +29,14 @@ export default function Feature08() {
           </a>
         </div>
 
-        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4" data-reveal>
           {SERVICES.map((service) => {
             const Icon = service.icon;
 
             return (
               <Link
                 key={service.number}
+                data-reveal-item
                 href={`/services/${service.slug}`}
                 className="group relative flex min-h-[280px] flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.025] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-accent/45 hover:bg-white/[0.045] sm:p-7"
               >

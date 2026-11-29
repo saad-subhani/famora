@@ -440,10 +440,6 @@
     transform: translateY(-1px);
   }
 
-  /* ---- SKEW EFFECT ---- */
-  .skew-section {
-    will-change: transform;
-  }
 }
 
 .cosmic-parallax-container {
@@ -545,6 +541,7 @@
   font-size: 0.875rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
+  animation: cosmic-content-in 600ms 40ms ease-out both;
 }
 
 .cosmic-title {
@@ -555,6 +552,7 @@
   font-weight: 500;
   letter-spacing: -0.055em;
   line-height: 0.88;
+  animation: cosmic-content-in 700ms 100ms ease-out both;
 }
 
 .cosmic-subtitle {
@@ -585,6 +583,7 @@
   color: rgba(221, 231, 244, 0.68);
   font-size: 1rem;
   line-height: 1.75;
+  animation: cosmic-content-in 650ms 280ms ease-out both;
 }
 
 .cosmic-actions {
@@ -593,6 +592,7 @@
   justify-content: center;
   gap: 0.75rem;
   margin-top: 1.8rem;
+  animation: cosmic-content-in 650ms 380ms ease-out both;
 }
 
 .cosmic-primary-action,
@@ -645,6 +645,11 @@
 
 @keyframes cosmic-phrase-in {
   from { opacity: 0; transform: translateY(0.65rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cosmic-content-in {
+  from { opacity: 0; transform: translateY(0.45rem); }
   to { opacity: 1; transform: translateY(0); }
 }
 

@@ -16,7 +16,7 @@ export default function ServicesPage() {
     <SiteFrame>
       <section className="relative overflow-hidden px-6 pb-10 pt-36 sm:pb-14 lg:px-8">
         <div className="pointer-events-none absolute -right-40 top-20 h-96 w-96 rounded-full bg-accent/12 blur-[140px]" />
-        <div className="relative mx-auto max-w-7xl">
+        <div className="relative mx-auto max-w-7xl" data-reveal>
           <p className="mb-4 font-mono text-xs uppercase tracking-[0.3em] text-accent">Services</p>
           <h1 className="max-w-4xl text-5xl font-bold leading-[1.03] tracking-tight sm:text-6xl lg:text-7xl">
             One creative partner for your whole digital journey.

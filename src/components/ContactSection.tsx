@@ -37,7 +37,7 @@ export default function ContactSection() {
       <div aria-hidden="true" className="pointer-events-none absolute -left-40 top-24 -z-10 h-[28rem] w-[28rem] rounded-full bg-accent/12 blur-[140px]" />
 
       <div className="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-[0.78fr_1.22fr] lg:gap-20 lg:px-8">
-        <div className="flex flex-col">
+        <div className="flex flex-col" data-reveal>
           <p className="mb-4 font-mono text-xs uppercase tracking-[0.3em] text-accent">Contact Famora</p>
           <h2 className="max-w-xl text-4xl font-bold leading-[1.06] tracking-tight sm:text-5xl lg:text-6xl">
             Tell us what you want to make possible.
@@ -75,7 +75,7 @@ export default function ContactSection() {
           </Link>
         </div>
 
-        <div className="rounded-[1.75rem] border border-white/10 bg-[#080d15] p-6 shadow-[0_28px_90px_rgba(0,0,0,0.24)] sm:p-9 lg:p-10">
+        <div data-reveal className="rounded-[1.75rem] border border-white/10 bg-[#080d15] p-6 shadow-[0_28px_90px_rgba(0,0,0,0.24)] sm:p-9 lg:p-10">
           <div className="mb-8">
             <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-blue-200/70">Project enquiry</p>
             <h3 className="mt-3 text-2xl font-semibold sm:text-3xl">A few details to get us started.</h3>

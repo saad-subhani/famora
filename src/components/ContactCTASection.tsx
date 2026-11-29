@@ -9,7 +9,7 @@ export default function ContactCTASection() {
         <div aria-hidden="true" className="pointer-events-none absolute -bottom-52 left-1/3 h-80 w-80 rounded-full bg-cyan-400/10 blur-[110px]" />
 
         <div className="relative grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
-          <div className="max-w-3xl">
+          <div className="max-w-3xl" data-reveal>
             <p className="mb-4 font-mono text-xs uppercase tracking-[0.3em] text-blue-200">Your next move starts here</p>
             <h2 className="text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
               Ready to make something matter?
@@ -19,7 +19,7 @@ export default function ContactCTASection() {
             </p>
           </div>
 
-          <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center lg:flex-col lg:items-start">
+          <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center lg:flex-col lg:items-start" data-reveal>
             <Link href="/#contact" className="inline-flex items-center gap-3 rounded-full bg-accent px-6 py-3.5 text-sm font-semibold text-[#06101e] transition-transform hover:-translate-y-0.5">
               Start a conversation <ArrowUpRight size={17} />
             </Link>
