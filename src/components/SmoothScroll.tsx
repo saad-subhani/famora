@@ -178,11 +178,6 @@ export default function SmoothScroll({
       };
     }
 
-    return () => {
-      animationContext?.revert();
-      lenis?.destroy();
-      lenisRef.current = null;
-    };
   }, [active, scrollTo]);
 
   return (
