@@ -164,7 +164,7 @@ export default function SmoothScroll({
               }
             );
           });
-      }, root);
+      }, root ?? undefined);
 
       ScrollTrigger.refresh();
 
