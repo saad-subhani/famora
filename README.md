@@ -1,6 +1,6 @@
 # Famora Marketing
 
-Famora Marketing is a creative agency based in Pakistan, working with ambitious brands around the world. This website is built with Next.js, React, Tailwind CSS, GSAP, Lenis, and Framer Motion.
+Famora Marketing is a digital creative studio based in Pakistan, working with brands around the world. This website is built with Next.js, React, Tailwind CSS, GSAP, Lenis, and Framer Motion.
 
 ## Getting started
 

@@ -28,10 +28,10 @@ export default function TermsOfServicePage() {
           <section className="mb-12">
           <h2 className="text-2xl font-medium text-white mb-4">2. Our Services</h2>
             <p className="text-white/70 leading-relaxed mb-4">
-              Famora Marketing provides creative, marketing, brand, and digital services. The scope, timing, deliverables, fees, and any project-specific terms are agreed with each client before work begins.
+              Famora Marketing provides creative, marketing, brand, and digital services. The scope, timing, deliverables, and any project-specific terms are agreed with each client before work begins.
             </p>
             <ul className="list-disc pl-6 space-y-2 text-white/70">
-              <li><strong>Project scope:</strong> Changes to agreed work may affect fees and timelines and should be approved by both parties.</li>
+              <li><strong>Project scope:</strong> Changes to agreed work may affect timelines and should be approved by both parties.</li>
               <li><strong>Client materials:</strong> You are responsible for having the rights needed to provide materials and instructions for a project.</li>
             </ul>
           </section>

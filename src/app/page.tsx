@@ -5,7 +5,6 @@ import StatsStrip from "@/components/StatsStrip";
 import About from "@/components/About";
 import Services from "@/components/Services";
 import WhyChooseUs from "@/components/WhyChooseUs";
-import Portfolio from "@/components/Portfolio";
 import FAQ from "@/components/FAQ";
 import CTABanner from "@/components/CTABanner";
 import Footer from "@/components/Footer";
@@ -18,7 +17,6 @@ export default function Home() {
       <StatsStrip />
       <About />
       <Services />
-      <Portfolio />
       <WhyChooseUs />
       <FAQ />
       <CTABanner />

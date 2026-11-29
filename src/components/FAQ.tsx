@@ -22,8 +22,8 @@ const faqs = [
     a: "Yes. We can shape a content direction and create on-brand graphics and campaign assets for your channels.",
   },
   {
-    q: "How much does a project cost?",
-    a: "Pricing depends on the scope, deliverables, and timeline. Share a few details and we will prepare a tailored proposal.",
+    q: "How does a project begin?",
+    a: "Share a little about your goals and the service you need. We will discuss the brief, timing, and next steps with you.",
   },
   {
     q: "Where is Famora based?",

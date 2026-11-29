@@ -12,7 +12,6 @@ export default function GetStartedPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [selectedService, setSelectedService] = useState("");
-  const [selectedBudget, setSelectedBudget] = useState("");
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -97,7 +96,7 @@ export default function GetStartedPage() {
               </div>
 
               <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="grid grid-cols-1 gap-6">
                   <div className="space-y-2">
                     <label className="text-sm font-medium text-white/80">Full Name *</label>
                     <input required name="name" type="text" className="w-full bg-black border border-white/10 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-accent-electric transition-colors" placeholder="Your name" />
@@ -141,55 +140,23 @@ export default function GetStartedPage() {
                       <option value="Other">Other (tell us more below)</option>
                     </select>
                   </div>
-                  <div className="space-y-2">
-                    <label className="text-sm font-medium text-white/80">Project range *</label>
-                    <select
-                      required
-                      name="budget"
-                      value={selectedBudget}
-                      onChange={(e) => setSelectedBudget(e.target.value)}
-                      className="w-full bg-black border border-white/10 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-accent-electric transition-colors appearance-none cursor-pointer"
-                    >
-                      <option value="">Select a range</option>
-                      <option value="Starter project">Starter project</option>
-                      <option value="Growth project">Growth project</option>
-                      <option value="Large-scale project">Large-scale project</option>
-                      <option value="To be discussed">To be discussed</option>
-                    </select>
-                  </div>
                 </div>
 
                 {/* Conditional Custom Field Inputs */}
-                {(selectedService === "Other" || selectedBudget === "To be discussed") && (
+                {selectedService === "Other" && (
                   <motion.div
                     initial={{ opacity: 0, y: -10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="grid grid-cols-1 md:grid-cols-2 gap-6 bg-accent-electric/5 p-4 rounded-2xl border border-accent-electric/20"
+                    className="rounded-2xl border border-accent-electric/20 bg-accent-electric/5 p-4"
                   >
-                    {selectedService === "Other" && (
-                      <div className="space-y-2 col-span-1">
-                        <label className="text-sm font-medium text-accent-electric">Other project details *</label>
-                        <input
-                          required
-                          name="customServiceDetails"
-                          type="text"
-                          className="w-full bg-black border border-accent-electric/40 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-accent-electric"
-                          placeholder="Tell us what you have in mind"
-                        />
-                      </div>
-                    )}
-                    {selectedBudget === "To be discussed" && (
-                      <div className="space-y-2 col-span-1">
-                        <label className="text-sm font-medium text-accent-electric">Scope or timing details *</label>
-                        <input
-                          required
-                          name="customBudgetDetails"
-                          type="text"
-                          className="w-full bg-black border border-accent-electric/40 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-accent-electric"
-                          placeholder="Add any scope or timing details that may help"
-                        />
-                      </div>
-                    )}
+                    <label className="mb-2 block text-sm font-medium text-accent-electric">Other project details *</label>
+                    <input
+                      required
+                      name="customServiceDetails"
+                      type="text"
+                      className="w-full rounded-xl border border-accent-electric/40 bg-black px-4 py-3 text-white focus:border-accent-electric focus:outline-none"
+                      placeholder="Tell us what you have in mind"
+                    />
                   </motion.div>
                 )}
 

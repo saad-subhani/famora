@@ -150,7 +150,7 @@ export default function CustomCursor() {
         el.addEventListener("mouseleave", onMouseLeaveLink);
       });
 
-      // Special data-cursor elements (Portfolios, grids)
+      // Special data-cursor elements and grids
       const badgeElements = document.querySelectorAll("[data-cursor]");
       badgeElements.forEach(el => {
         el.removeEventListener("mouseenter", onMouseEnterBadge);

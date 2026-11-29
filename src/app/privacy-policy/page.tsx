@@ -48,7 +48,7 @@ export default function PrivacyPolicyPage() {
             <ul className="list-disc pl-6 space-y-2 text-white/70">
               <li><strong>To respond to enquiries:</strong> Understanding your request and discussing a potential project.</li>
               <li><strong>To provide services:</strong> Planning, communicating about, and delivering agreed creative and digital work.</li>
-              <li><strong>To manage our work:</strong> Sharing project updates and information about our services.</li>
+              <li><strong>To coordinate projects:</strong> Sharing project updates and information about our services.</li>
             </ul>
           </section>
 

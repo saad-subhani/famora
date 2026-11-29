@@ -5,7 +5,6 @@ import { ArrowUpRight } from "lucide-react";
 const footerLinks = [
   { label: "About", href: "/#about" },
   { label: "Services", href: "/#services" },
-  { label: "Our work", href: "/#portfolio" },
   { label: "Contact", href: "/#contact" },
 ];
 

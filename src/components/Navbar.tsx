@@ -24,16 +24,6 @@ const navItems = [
     ]
   },
   {
-    title: "Our Work",
-    href: "/#portfolio",
-    dropdown: [
-      { title: "Featured work", href: "/#portfolio" },
-      { title: "Brand identity", href: "/services/brand-identity" },
-      { title: "Websites", href: "/services/web-development" },
-      { title: "Graphic design", href: "/services/graphic-design" }
-    ]
-  },
-  {
     title: "Company",
     href: "/#about",
     dropdown: [
