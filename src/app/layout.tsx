@@ -1,66 +1,86 @@
 import type { Metadata } from "next";
-import { Syne, Inter, JetBrains_Mono } from "next/font/google";
-import localFont from "next/font/local";
+import { Sora, Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
+import dynamic from "next/dynamic";
 
-const syne = Syne({
-  subsets: ["latin"],
-  variable: "--font-syne",
-  display: "swap",
-  weight: ["400", "500", "600", "700", "800"],
-});
+const CustomCursor = dynamic(() => import("@/components/CustomCursor"), { ssr: false });
+const AIChatbot = dynamic(() => import("@/components/AIChatbot"), { ssr: false });
+const Preloader = dynamic(() => import("@/components/Preloader"), { ssr: false });
+const InteractiveBackground = dynamic(() => import("@/components/InteractiveBackground"), { ssr: false });
+const SmoothScroll = dynamic(() => import("@/components/SmoothScroll"), { ssr: false });
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
+const sora = Sora({ subsets: ["latin"], variable: "--font-sora", display: "swap" });
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains-mono", display: "swap" });
+const plusJakartaSans = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-plus-jakarta-sans", display: "swap" });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
-  display: "swap",
-  weight: ["400", "500", "700"],
-});
-
-const clashDisplay = localFont({
-  src: [
-    {
-      path: "../fonts/ClashDisplay-Variable.woff2",
-      style: "normal",
-    },
-  ],
-  variable: "--font-clash-display",
-  display: "swap",
-});
+const siteUrl = "https://famora-ruby.vercel.app";
+const siteDescription =
+  "Famora Marketing is a Pakistan-based creative agency crafting distinctive brands and digital experiences for ambitious businesses around the world.";
 
 export const metadata: Metadata = {
-  title: "Famora Marketing | Creative Agency in Pakistan",
-  description:
-    "Famora Marketing is a Pakistan-based creative agency crafting digital experiences that blend art, technology, and storytelling.",
+  metadataBase: new URL(siteUrl),
+  title: "Famora Marketing | Creative Agency",
+  description: siteDescription,
+  applicationName: "Famora Marketing",
   keywords: [
     "Famora Marketing",
     "creative agency",
-    "Pakistan",
-    "creative agency in Pakistan",
-    "digital design",
+    "brand strategy",
+    "digital experiences",
     "web development",
-    "brand storytelling",
-    "motion design",
+    "marketing",
+    "Pakistan",
   ],
+  alternates: { canonical: siteUrl },
+  icons: { icon: "/images/famora-marketing.png" },
+  openGraph: {
+    title: "Famora Marketing | Creative Agency",
+    description: siteDescription,
+    url: siteUrl,
+    siteName: "Famora Marketing",
+    images: [{ url: "/images/famora-marketing.png", width: 1200, height: 400, alt: "Famora Marketing" }],
+    locale: "en_PK",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Famora Marketing | Creative Agency",
+    description: siteDescription,
+    images: ["/images/famora-marketing.png"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-video-preview": -1, "max-image-preview": "large", "max-snippet": -1 },
+  },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "Famora Marketing",
+    url: siteUrl,
+    logo: `${siteUrl}/images/famora-marketing.png`,
+    email: "hello@famoramarketing.com",
+    description: siteDescription,
+    areaServed: "Worldwide",
+  };
+
   return (
-    <html
-      lang="en"
-      className={`${syne.variable} ${inter.variable} ${jetbrainsMono.variable} ${clashDisplay.variable}`}
-    >
-      <body>{children}</body>
+    <html lang="en" className={`${sora.variable} ${inter.variable} ${jetbrainsMono.variable} ${plusJakartaSans.variable}`}>
+      <body className="font-general antialiased bg-transparent text-white selection:bg-accent-electric selection:text-white">
+        <div className="fixed top-0 left-0 right-0 h-[2.5px] bg-gradient-to-r from-accent-electric/30 via-accent-electric to-accent-electric/30 origin-left scale-x-0 z-[99999] transition-transform duration-75 scroll-progress-bar" />
+        <InteractiveBackground />
+        <Preloader />
+        <CustomCursor />
+        <SmoothScroll />
+        <div className="fixed inset-0 z-[9999] bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.015] mix-blend-overlay pointer-events-none" />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+        {children}
+        <AIChatbot />
+      </body>
     </html>
   );
 }

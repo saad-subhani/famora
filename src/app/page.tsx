@@ -1,24 +1,44 @@
-import AboutSection from "@/components/AboutSection";
-import FAQSection from "@/components/FAQSection";
-import ContactSection from "@/components/ContactSection";
-import Feature08 from "@/components/ui/feature-08";
-import HeroSection2 from "@/components/HeroSection2";
-import MarqueeSection from "@/components/MarqueeSection";
-import ProcessSection from "@/components/ProcessSection";
-import SiteFrame from "@/components/SiteFrame";
-import WhoWeHelpSection from "@/components/WhoWeHelpSection";
+import Navbar from "@/components/Navbar";
+import Hero from "@/components/Hero";
+import CinematicStoryScroll from "@/components/CinematicStoryScroll";
+import StatsStrip from "@/components/StatsStrip";
+import Services from "@/components/Services";
+import WhyChooseUs from "@/components/WhyChooseUs";
+import ProgramHighlight from "@/components/ProgramHighlight";
+import ModulesTimeline from "@/components/ModulesTimeline";
+import Pricing from "@/components/Pricing";
+import FAQ from "@/components/FAQ";
+import CTABanner from "@/components/CTABanner";
+import Footer from "@/components/Footer";
+import dynamic from "next/dynamic";
+
+const About = dynamic(() => import("@/components/About"), {
+  ssr: false,
+  loading: () => <div className="h-[500px] my-32 animate-pulse bg-white/5 rounded-3xl max-w-7xl mx-auto" />
+});
+
+const LiveAIDemos = dynamic(() => import("@/components/LiveAIDemos"), {
+  ssr: false,
+  loading: () => <div className="h-[600px] my-32 animate-pulse bg-white/5 rounded-3xl max-w-7xl mx-auto" />
+});
 
 export default function Home() {
   return (
-    <SiteFrame>
-      <HeroSection2 />
-      <Feature08 />
-      <MarqueeSection />
-      <AboutSection />
-      <ProcessSection />
-      <WhoWeHelpSection />
-      <FAQSection />
-      <ContactSection />
-    </SiteFrame>
+    <main className="min-h-screen relative bg-black selection:bg-accent-electric selection:text-white font-general">
+      <Navbar />
+      <Hero />
+      <CinematicStoryScroll />
+      <StatsStrip />
+      <About />
+      <Services />
+      <WhyChooseUs />
+      <ProgramHighlight />
+      <ModulesTimeline />
+      <LiveAIDemos />
+      <Pricing />
+      <FAQ />
+      <CTABanner />
+      <Footer />
+    </main>
   );
 }

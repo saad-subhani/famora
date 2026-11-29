@@ -1,38 +1,37 @@
-import type { Metadata } from "next";
+import { servicesData } from "@/data/pages";
+import DynamicPageTemplate from "@/components/DynamicPageTemplate";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 import { notFound } from "next/navigation";
-import ServiceDetail from "@/components/ServiceDetail";
-import SiteFrame from "@/components/SiteFrame";
-import { getServiceBySlug, SERVICES } from "@/data/services";
+import type { Metadata } from "next";
 
-type ServicePageProps = {
-  params: Promise<{ slug: string }>;
-};
-
-export function generateStaticParams() {
-  return SERVICES.map((service) => ({ slug: service.slug }));
-}
-
-export async function generateMetadata({ params }: ServicePageProps): Promise<Metadata> {
-  const { slug } = await params;
-  const service = getServiceBySlug(slug);
-
-  if (!service) return { title: "Service | Famora Marketing" };
-
+export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
+  const data = servicesData[params.slug];
+  if (!data) return {};
   return {
-    title: `${service.title} | Famora Marketing`,
-    description: service.description,
+    title: `${data.title} | Famora Marketing Services`,
+    description: data.description,
   };
 }
 
-export default async function ServicePage({ params }: ServicePageProps) {
-  const { slug } = await params;
-  const service = getServiceBySlug(slug);
+export function generateStaticParams() {
+  return Object.keys(servicesData).map((slug) => ({
+    slug,
+  }));
+}
 
-  if (!service) notFound();
+export default function ServicesPage({ params }: { params: { slug: string } }) {
+  const data = servicesData[params.slug];
+
+  if (!data) {
+    notFound();
+  }
 
   return (
-    <SiteFrame>
-      <ServiceDetail service={service} />
-    </SiteFrame>
+    <>
+      <Navbar />
+      <DynamicPageTemplate data={data} category="Services" />
+      <Footer />
+    </>
   );
 }

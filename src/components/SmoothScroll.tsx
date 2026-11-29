@@ -1,229 +1,164 @@
 "use client";
 
-import {
-  createContext,
-  useCallback,
-  useEffect,
-  useRef,
-  type ReactNode,
-} from "react";
+import { useEffect } from "react";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-gsap.registerPlugin(ScrollTrigger);
+export default function SmoothScroll() {
+  useEffect(() => {
+    // Register GSAP ScrollTrigger
+    gsap.registerPlugin(ScrollTrigger);
 
-export const ScrollToContext = createContext<
-  (target: HTMLElement | number) => void
->(() => undefined);
+    // Initialize Lenis
+    const lenis = new Lenis({
+      duration: 1.4,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // ultra-smooth exponential easing
+      orientation: "vertical",
+      gestureOrientation: "vertical",
+      smoothWheel: true,
+      wheelMultiplier: 0.9,
+      touchMultiplier: 1.2,
+    });
 
-export default function SmoothScroll({
-  children,
-  active = true,
-}: {
-  children: ReactNode;
-  active?: boolean;
-}) {
-  const rootRef = useRef<HTMLDivElement>(null);
-  const lenisRef = useRef<Lenis | null>(null);
+    // Connect Lenis to ScrollTrigger and update Scroll Progress Bar
+    const progressBar = document.querySelector(".scroll-progress-bar");
+    lenis.on("scroll", (e) => {
+      ScrollTrigger.update();
+      if (progressBar) {
+        const scrollPercent = e.scroll / (e.limit || 1);
+        gsap.set(progressBar, { scaleX: scrollPercent });
+      }
+    });
 
-  const scrollTo = useCallback((target: HTMLElement | number) => {
-    const lenis = lenisRef.current;
+    const updateTicker = (time: number) => {
+      lenis.raf(time * 1000);
+    };
 
-    if (lenis) {
-      lenis.scrollTo(target, { offset: typeof target === "number" ? 0 : -88 });
-      return;
+    gsap.ticker.add(updateTicker);
+    gsap.ticker.lagSmoothing(0);
+
+    // Dynamic Scroll Skew effect for elements with class 'scroll-skew'
+    const skewElements = document.querySelectorAll(".scroll-skew");
+    let skewTrigger: ScrollTrigger | null = null;
+
+    if (skewElements.length > 0) {
+      const proxy = { skew: 0 };
+      const skewSetters = Array.from(skewElements).map(el => gsap.quickSetter(el, "skewY", "deg"));
+      const clamp = gsap.utils.clamp(-6, 6); // clamp between -6 and +6 degrees
+
+      skewTrigger = ScrollTrigger.create({
+        onUpdate: (self) => {
+          const skew = clamp(self.getVelocity() / -400);
+          if (Math.abs(skew) > Math.abs(proxy.skew)) {
+            proxy.skew = skew;
+            gsap.to(proxy, {
+              skew: 0,
+              duration: 0.6,
+              ease: "power2.out",
+              overwrite: "auto",
+              onUpdate: () => {
+                skewSetters.forEach(setter => setter(proxy.skew));
+              }
+            });
+          }
+        }
+      });
     }
 
-    if (typeof target !== "number") {
-      target.scrollIntoView({ behavior: "auto", block: "start" });
-    } else {
-      window.scrollTo({ top: target, behavior: "auto" });
-    }
+    // Scroll reveal text masking
+    const revealTexts = document.querySelectorAll(".scroll-reveal-text");
+    const revealTriggers: ScrollTrigger[] = [];
+
+    revealTexts.forEach(el => {
+      const text = el.textContent || "";
+      const words = text.split(" ");
+
+      el.innerHTML = "";
+      words.forEach((word) => {
+        const wrapper = document.createElement("span");
+        wrapper.className = "inline-block overflow-hidden mr-[0.22em] pb-[0.05em] align-bottom";
+
+        const inner = document.createElement("span");
+        inner.className = "inline-block translate-y-[110%] will-change-transform";
+        inner.textContent = word;
+
+        wrapper.appendChild(inner);
+        el.appendChild(wrapper);
+      });
+
+      const innerSpans = el.querySelectorAll("span > span");
+
+      const trigger = ScrollTrigger.create({
+        trigger: el,
+        start: "top 88%",
+        toggleActions: "play none none none",
+        onEnter: () => {
+          gsap.to(innerSpans, {
+            y: "0%",
+            duration: 0.8,
+            stagger: 0.02,
+            ease: "power3.out",
+            overwrite: "auto"
+          });
+        }
+      });
+      revealTriggers.push(trigger);
+    });
+
+    // Image reveal animation using clip-path and scale
+    const revealImages = document.querySelectorAll(".img-reveal");
+    revealImages.forEach(el => {
+      // Set initial styles
+      gsap.set(el, {
+        clipPath: "polygon(0 0, 0 0, 0 100%, 0 100%)",
+        scale: 1.15
+      });
+
+      const trigger = ScrollTrigger.create({
+        trigger: el,
+        start: "top 85%",
+        toggleActions: "play none none none",
+        onEnter: () => {
+          gsap.to(el, {
+            clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)",
+            scale: 1,
+            duration: 1.2,
+            ease: "power4.inOut",
+            overwrite: "auto"
+          });
+        }
+      });
+      revealTriggers.push(trigger);
+    });
+
+    // Parallax scrolling elements
+    const parallaxElements = document.querySelectorAll(".scroll-parallax");
+    parallaxElements.forEach(el => {
+      const speed = parseFloat(el.getAttribute("data-parallax-speed") || "10"); // percent offset
+      const trigger = ScrollTrigger.create({
+        trigger: el,
+        start: "top bottom",
+        end: "bottom top",
+        scrub: true,
+        onUpdate: (self) => {
+          const progress = self.progress; // 0 to 1
+          const yOffset = (progress - 0.5) * 2 * speed;
+          gsap.set(el, { yPercent: yOffset, overwrite: "auto" });
+        }
+      });
+      revealTriggers.push(trigger);
+    });
+
+    return () => {
+      lenis.destroy();
+      gsap.ticker.remove(updateTicker);
+      if (skewTrigger) {
+        skewTrigger.kill();
+      }
+      revealTriggers.forEach(t => t.kill());
+    };
   }, []);
 
-  useEffect(() => {
-    if (!active) return;
-
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    const root = rootRef.current;
-    let lenis: Lenis | null = null;
-    let animationContext: gsap.Context | null = null;
-
-    if (!reduceMotion) {
-      lenis = new Lenis({
-        duration: 0.9,
-        easing: (t) => 1 - Math.pow(1 - t, 4),
-        smoothWheel: true,
-        syncTouch: false,
-        wheelMultiplier: 0.9,
-      });
-      lenisRef.current = lenis;
-      lenis.on("scroll", ScrollTrigger.update);
-
-      let frame = 0;
-      const raf = (time: number) => {
-        lenis?.raf(time);
-        frame = window.requestAnimationFrame(raf);
-      };
-
-      frame = window.requestAnimationFrame(raf);
-
-      const handleAnchorClick = (event: MouseEvent) => {
-        if (
-          event.defaultPrevented ||
-          event.button !== 0 ||
-          event.metaKey ||
-          event.ctrlKey ||
-          event.shiftKey ||
-          event.altKey
-        ) {
-          return;
-        }
-
-        const source = event.target;
-        if (!(source instanceof Element)) return;
-        const link = source.closest<HTMLAnchorElement>("a[href]");
-        if (!link || link.target === "_blank" || link.hasAttribute("download")) {
-          return;
-        }
-
-        const url = new URL(link.href, window.location.href);
-        if (
-          url.origin !== window.location.origin ||
-          url.pathname !== window.location.pathname ||
-          url.search !== window.location.search ||
-          !url.hash
-        ) {
-          return;
-        }
-
-        const target = document.getElementById(
-          decodeURIComponent(url.hash.slice(1))
-        );
-        if (!target) return;
-
-        event.preventDefault();
-        if (url.hash !== window.location.hash) {
-          window.history.pushState(
-            null,
-            "",
-            `${url.pathname}${url.search}${url.hash}`
-          );
-        }
-        scrollTo(target);
-      };
-
-      const handlePopState = () => {
-        if (!window.location.hash) {
-          scrollTo(0);
-          return;
-        }
-
-        const target = document.getElementById(
-          decodeURIComponent(window.location.hash.slice(1))
-        );
-        if (target) scrollTo(target);
-      };
-
-      document.addEventListener("click", handleAnchorClick);
-      window.addEventListener("popstate", handlePopState);
-
-      animationContext = gsap.context(() => {
-        const mobile = window.matchMedia("(max-width: 767px)").matches;
-        const distance = mobile ? 12 : 18;
-        const duration = mobile ? 0.5 : 0.65;
-
-        root
-          ?.querySelectorAll<HTMLElement>("[data-reveal]")
-          .forEach((trigger) => {
-            const direction = trigger.dataset.reveal;
-            const horizontal = direction === "left" || direction === "right";
-            const x = direction === "left"
-              ? -distance
-              : direction === "right"
-                ? distance
-                : 0;
-            const scale = direction === "scale" ? (mobile ? 0.9 : 0.94) : 1;
-            const items = trigger.querySelectorAll<HTMLElement>(
-              "[data-reveal-item]"
-            );
-            const targets: HTMLElement | NodeListOf<HTMLElement> = items.length
-              ? items
-              : trigger;
-
-            gsap.fromTo(
-              targets,
-              {
-                autoAlpha: 0,
-                x,
-                y: horizontal || direction === "scale" ? 0 : distance,
-                scale,
-              },
-              {
-                autoAlpha: 1,
-                x: 0,
-                y: 0,
-                scale: 1,
-                duration,
-                stagger: items.length ? 0.075 : 0,
-                ease: "power2.out",
-                clearProps: "opacity,visibility,transform",
-                scrollTrigger: {
-                  trigger,
-                  start: "top 88%",
-                  once: true,
-                },
-              }
-            );
-          });
-
-        const processTimeline = root?.querySelector<HTMLElement>(
-          "[data-process-timeline]"
-        );
-        const processProgress = processTimeline?.querySelector<HTMLElement>(
-          ".process-timeline-progress"
-        );
-
-        if (processTimeline && processProgress) {
-          gsap.fromTo(
-            processProgress,
-            { scaleY: 0 },
-            {
-              scaleY: 1,
-              ease: "none",
-              scrollTrigger: {
-                trigger: processTimeline,
-                start: "top 72%",
-                end: "bottom 72%",
-                scrub: 0.35,
-              },
-            }
-          );
-        }
-      }, root ?? undefined);
-
-      ScrollTrigger.refresh();
-
-      return () => {
-        window.cancelAnimationFrame(frame);
-        document.removeEventListener("click", handleAnchorClick);
-        window.removeEventListener("popstate", handlePopState);
-        animationContext?.revert();
-        lenis?.destroy();
-        lenisRef.current = null;
-      };
-    }
-
-  }, [active, scrollTo]);
-
-  return (
-    <ScrollToContext.Provider value={scrollTo}>
-      <div ref={rootRef} className="smooth-scroll-root">
-        {children}
-      </div>
-    </ScrollToContext.Provider>
-  );
+  return null;
 }
