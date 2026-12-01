@@ -21,11 +21,15 @@ type NavGroup = {
 type NavItem = {
   title: string;
   href: string;
-  groups: NavGroup[];
-  footer: NavLink;
+  groups?: NavGroup[];
+  footer?: NavLink;
 };
 
 const navItems: NavItem[] = [
+  {
+    title: "Home",
+    href: "/",
+  },
   {
     title: "Services",
     href: "/#services",
@@ -89,28 +93,31 @@ const navItems: NavItem[] = [
     footer: { title: "View all portfolio", href: "/portfolio" },
   },
   {
-    title: "Company",
+    title: "About",
     href: "/#about",
     groups: [
       {
-        title: "Famora Marketing",
+        title: "About Famora",
         items: [
           { title: "About Famora", href: "/#about" },
           { title: "Nooh Hamid’s Profile", href: "/#profile" },
           { title: "Our Approach", href: "/#about" },
           { title: "FAQs", href: "/#faq" },
-          { title: "Contact", href: "/#contact" },
         ],
       },
     ],
     footer: { title: "Start a project", href: "/get-started" },
+  },
+  {
+    title: "Contact",
+    href: "/#contact",
   },
 ];
 
 const panelWidth = {
   Services: "w-[min(88vw,720px)]",
   Portfolio: "w-[min(88vw,600px)]",
-  Company: "w-[min(88vw,300px)]",
+  About: "w-[min(88vw,300px)]",
 } as const;
 
 export default function Navbar() {
@@ -135,6 +142,7 @@ export default function Navbar() {
   }, [pathname]);
 
   const isItemActive = (item: NavItem) => {
+    if (item.title === "Home") return pathname === "/";
     if (item.title === "Services") return pathname.startsWith("/services");
     if (item.title === "Portfolio") return pathname.startsWith("/portfolio");
     return false;
@@ -165,97 +173,98 @@ export default function Navbar() {
           {navItems.map((item, index) => {
             const active = isItemActive(item);
             const open = hoveredIndex === index;
+            const hasDropdown = Boolean(item.groups?.length);
 
             return (
               <div
                 key={item.title}
                 className="relative"
-                onMouseEnter={() => setHoveredIndex(index)}
+                onMouseEnter={() => hasDropdown && setHoveredIndex(index)}
               >
                 <Link
                   href={item.href}
                   className={`relative flex items-center gap-1.5 rounded-full px-4 py-2.5 text-[13px] font-medium transition-colors ${
-                    active || open ? "text-white" : "text-white/70 hover:text-white"
+                    active || (hasDropdown && open) ? "text-white" : "text-white/70 hover:text-white"
                   }`}
                 >
                   {item.title}
-                  <ChevronDown
-                    size={14}
-                    className={`transition-transform duration-300 ${open ? "rotate-180 text-accent-electric" : active ? "text-accent-electric" : "text-white/45"}`}
-                  />
+                  {hasDropdown && (
+                    <ChevronDown
+                      size={14}
+                      className={`transition-transform duration-300 ${open ? "rotate-180 text-accent-electric" : active ? "text-accent-electric" : "text-white/45"}`}
+                    />
+                  )}
                   {active && <span className="absolute inset-x-4 -bottom-0.5 h-px bg-accent-electric" />}
                 </Link>
 
-                <AnimatePresence>
-                  {open && (
-                    <motion.div
-                      initial={{ opacity: 0, y: 8, filter: "blur(8px)" }}
-                      animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                      exit={{ opacity: 0, y: 8, filter: "blur(8px)" }}
-                      transition={{ duration: 0.24, ease: "easeOut" }}
-                      className={`absolute left-0 top-full mt-2 overflow-hidden rounded-2xl border border-white/10 bg-[#050505]/95 shadow-[0_24px_60px_rgba(0,0,0,0.8)] backdrop-blur-2xl ${panelWidth[item.title as keyof typeof panelWidth]}`}
-                    >
-                      <div className={`grid gap-2 p-3 ${item.title === "Company" ? "grid-cols-1" : "grid-cols-3"}`}>
-                        {item.groups.map((group) => (
-                          <div key={group.title} className="p-1">
-                            <p className="mb-1.5 px-3 text-[10px] font-semibold uppercase tracking-[.18em] text-white/35">
-                              {group.title}
-                            </p>
-                            <div className="space-y-0.5">
-                              {group.items.map((subItem) => {
-                                const subActive = pathname === subItem.href;
-                                return (
-                                  <Link
-                                    key={subItem.title}
-                                    href={subItem.href}
-                                    className={`group/link flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-[13px] leading-snug transition-colors ${
-                                      subActive ? "bg-accent-electric/10 text-accent-electric" : "text-white/70 hover:bg-white/5 hover:text-white"
-                                    }`}
-                                  >
-                                    <span>{subItem.title}</span>
-                                    <ArrowRight
-                                      size={13}
-                                      className={`shrink-0 transition-all duration-250 ${
-                                        subActive
-                                          ? "translate-x-0 text-accent-electric opacity-100"
-                                          : "-translate-x-1 text-white/0 opacity-0 group-hover/link:translate-x-0 group-hover/link:text-accent-electric group-hover/link:opacity-100"
+                {hasDropdown && (
+                  <AnimatePresence>
+                    {open && (
+                      <motion.div
+                        initial={{ opacity: 0, y: 8, filter: "blur(8px)" }}
+                        animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                        exit={{ opacity: 0, y: 8, filter: "blur(8px)" }}
+                        transition={{ duration: 0.24, ease: "easeOut" }}
+                        className={`absolute left-0 top-full mt-2 overflow-hidden rounded-2xl border border-white/10 bg-[#050505]/95 shadow-[0_24px_60px_rgba(0,0,0,0.8)] backdrop-blur-2xl ${panelWidth[item.title as keyof typeof panelWidth] ?? "w-[min(88vw,300px)]"}`}
+                      >
+                        <div className={`grid gap-2 p-3 ${item.title === "About" ? "grid-cols-1" : "grid-cols-3"}`}>
+                          {(item.groups ?? []).map((group) => (
+                            <div key={group.title} className="p-1">
+                              <p className="mb-1.5 px-3 text-[10px] font-semibold uppercase tracking-[.18em] text-white/35">
+                                {group.title}
+                              </p>
+                              <div className="space-y-0.5">
+                                {group.items.map((subItem) => {
+                                  const subActive = pathname === subItem.href;
+                                  return (
+                                    <Link
+                                      key={subItem.title}
+                                      href={subItem.href}
+                                      className={`group/link flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-[13px] leading-snug transition-colors ${
+                                        subActive ? "bg-accent-electric/10 text-accent-electric" : "text-white/70 hover:bg-white/5 hover:text-white"
                                       }`}
-                                    />
-                                  </Link>
-                                );
-                              })}
+                                    >
+                                      <span>{subItem.title}</span>
+                                      <ArrowRight
+                                        size={13}
+                                        className={`shrink-0 transition-all duration-250 ${
+                                          subActive
+                                            ? "translate-x-0 text-accent-electric opacity-100"
+                                            : "-translate-x-1 text-white/0 opacity-0 group-hover/link:translate-x-0 group-hover/link:text-accent-electric group-hover/link:opacity-100"
+                                        }`}
+                                      />
+                                    </Link>
+                                  );
+                                })}
+                              </div>
                             </div>
-                          </div>
-                        ))}
-                      </div>
+                          ))}
+                        </div>
 
-                      <div className="flex items-center justify-between gap-4 border-t border-white/5 bg-white/[.03] px-5 py-3">
-                        <span className="text-[10px] font-semibold uppercase tracking-[.18em] text-white/30">
-                          Famora Marketing
-                        </span>
-                        <Link
-                          href={item.footer.href}
-                          className="group/footer inline-flex items-center gap-1.5 text-[11px] font-medium text-white/60 transition-colors hover:text-accent-electric"
-                        >
-                          {item.footer.title}
-                          <ArrowRight size={12} className="transition-transform group-hover/footer:translate-x-0.5" />
-                        </Link>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                        {item.footer && (
+                          <div className="flex items-center justify-between gap-4 border-t border-white/5 bg-white/[.03] px-5 py-3">
+                            <span className="text-[10px] font-semibold uppercase tracking-[.18em] text-white/30">
+                              Famora Marketing
+                            </span>
+                            <Link
+                              href={item.footer.href}
+                              className="group/footer inline-flex items-center gap-1.5 text-[11px] font-medium text-white/60 transition-colors hover:text-accent-electric"
+                            >
+                              {item.footer.title}
+                              <ArrowRight size={12} className="transition-transform group-hover/footer:translate-x-0.5" />
+                            </Link>
+                          </div>
+                        )}
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                )}
               </div>
             );
           })}
         </nav>
 
         <div className="hidden shrink-0 items-center gap-3 lg:flex">
-          <Link
-            href="/portfolio"
-            className="rounded-full px-4 py-2.5 text-[13px] font-medium text-white/65 transition-colors hover:text-white"
-          >
-            Selected Work
-          </Link>
           <MagneticButton>
             <Link
               href="/get-started"
@@ -298,6 +307,8 @@ export default function Navbar() {
               <div className="flex flex-col">
                 {navItems.map((item, index) => {
                   const expanded = openMobileSection === item.title;
+                  const hasDropdown = Boolean(item.groups?.length);
+                  const active = isItemActive(item);
                   return (
                     <motion.div
                       key={item.title}
@@ -309,65 +320,69 @@ export default function Navbar() {
                       <div className="flex items-center justify-between gap-4 py-4">
                         <Link
                           href={item.href}
-                          className="text-2xl font-medium text-white transition-colors hover:text-accent-electric"
+                          className={`text-2xl font-medium transition-colors hover:text-accent-electric ${active ? "text-accent-electric" : "text-white"}`}
                           onClick={() => setMobileMenuOpen(false)}
                         >
                           {item.title}
                         </Link>
-                        <button
-                          type="button"
-                          aria-label={`${expanded ? "Close" : "Open"} ${item.title} menu`}
-                          aria-expanded={expanded}
-                          onClick={() => setOpenMobileSection((current) => current === item.title ? null : item.title)}
-                          className={`flex h-9 w-9 items-center justify-center rounded-full border transition-colors ${
-                            expanded
-                              ? "border-accent-electric/40 bg-accent-electric/10 text-accent-electric"
-                              : "border-white/10 bg-white/5 text-white/50"
-                          }`}
-                        >
-                          <ChevronDown size={17} className={`transition-transform duration-300 ${expanded ? "rotate-180" : ""}`} />
-                        </button>
+                        {hasDropdown && (
+                          <button
+                            type="button"
+                            aria-label={`${expanded ? "Close" : "Open"} ${item.title} menu`}
+                            aria-expanded={expanded}
+                            onClick={() => setOpenMobileSection((current) => current === item.title ? null : item.title)}
+                            className={`flex h-9 w-9 items-center justify-center rounded-full border transition-colors ${
+                              expanded
+                                ? "border-accent-electric/40 bg-accent-electric/10 text-accent-electric"
+                                : "border-white/10 bg-white/5 text-white/50"
+                            }`}
+                          >
+                            <ChevronDown size={17} className={`transition-transform duration-300 ${expanded ? "rotate-180" : ""}`} />
+                          </button>
+                        )}
                       </div>
 
-                      <AnimatePresence initial={false}>
-                        {expanded && (
-                          <motion.div
-                            initial={{ height: 0, opacity: 0 }}
-                            animate={{ height: "auto", opacity: 1 }}
-                            exit={{ height: 0, opacity: 0 }}
-                            transition={{ duration: 0.28, ease: "easeInOut" }}
-                            className="overflow-hidden"
-                          >
-                            <div className="space-y-5 pb-6">
-                              {item.groups.map((group) => (
-                                <div key={group.title}>
-                                  <p className="mb-2 text-[10px] font-semibold uppercase tracking-[.18em] text-white/35">
-                                    {group.title}
-                                  </p>
-                                  <div className="grid grid-cols-1 gap-1 sm:grid-cols-2">
-                                    {group.items.map((subItem) => {
-                                      const subActive = pathname === subItem.href;
-                                      return (
-                                        <Link
-                                          key={subItem.title}
-                                          href={subItem.href}
-                                          className={`flex items-center justify-between gap-3 rounded-lg px-2.5 py-2 text-[15px] transition-colors ${
-                                            subActive ? "bg-accent-electric/10 text-accent-electric" : "text-white/60 hover:bg-white/5 hover:text-white"
-                                          }`}
-                                          onClick={() => setMobileMenuOpen(false)}
-                                        >
-                                          <span>{subItem.title}</span>
-                                          <ArrowRight size={13} className="shrink-0 text-white/25" />
-                                        </Link>
-                                      );
-                                    })}
+                      {hasDropdown && (
+                        <AnimatePresence initial={false}>
+                          {expanded && (
+                            <motion.div
+                              initial={{ height: 0, opacity: 0 }}
+                              animate={{ height: "auto", opacity: 1 }}
+                              exit={{ height: 0, opacity: 0 }}
+                              transition={{ duration: 0.28, ease: "easeInOut" }}
+                              className="overflow-hidden"
+                            >
+                              <div className="space-y-5 pb-6">
+                                {(item.groups ?? []).map((group) => (
+                                  <div key={group.title}>
+                                    <p className="mb-2 text-[10px] font-semibold uppercase tracking-[.18em] text-white/35">
+                                      {group.title}
+                                    </p>
+                                    <div className="grid grid-cols-1 gap-1 sm:grid-cols-2">
+                                      {group.items.map((subItem) => {
+                                        const subActive = pathname === subItem.href;
+                                        return (
+                                          <Link
+                                            key={subItem.title}
+                                            href={subItem.href}
+                                            className={`flex items-center justify-between gap-3 rounded-lg px-2.5 py-2 text-[15px] transition-colors ${
+                                              subActive ? "bg-accent-electric/10 text-accent-electric" : "text-white/60 hover:bg-white/5 hover:text-white"
+                                            }`}
+                                            onClick={() => setMobileMenuOpen(false)}
+                                          >
+                                            <span>{subItem.title}</span>
+                                            <ArrowRight size={13} className="shrink-0 text-white/25" />
+                                          </Link>
+                                        );
+                                      })}
+                                    </div>
                                   </div>
-                                </div>
-                              ))}
-                            </div>
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
+                                ))}
+                              </div>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      )}
                     </motion.div>
                   );
                 })}
