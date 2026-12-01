@@ -117,4 +117,72 @@ export const servicesData: Record<string, PageContent> = {
       { title: "Review and launch", desc: "We check the important details with you before launch." },
     ],
   },
+  "google-ads": {
+    title: "Google Ads",
+    subtitle: "Search and performance campaigns built around real intent.",
+    description: "We plan, create and manage Google Ads campaigns that put your business in front of people already searching for what you offer. From search ads to display and remarketing, the focus is on clear offers, useful landing pages and steady optimisation.",
+    features: ["Search campaign strategy", "Keyword and audience research", "Ad copy and extensions", "Landing page guidance", "Conversion tracking and optimisation"],
+    imageUrl: "/images/services/growth-marketing.webp",
+    workflowSteps: [
+      { title: "Set the objective", desc: "We define the leads, sales or enquiries the campaign needs to deliver." },
+      { title: "Research intent", desc: "We map keywords, competitors and audiences around real search behaviour." },
+      { title: "Build the campaign", desc: "We create the ad structure, copy, assets and tracking setup." },
+      { title: "Optimise", desc: "We review performance and refine targeting, bids and creative over time." },
+    ],
+    faqs: [
+      { q: "Do you manage the ad budget?", a: "We help plan and manage the campaign structure and ongoing optimisation. The advertising spend is paid directly to Google." },
+      { q: "How quickly can a campaign go live?", a: "A focused search campaign can usually be prepared within a short planning and setup window once the offer and landing page are ready." },
+    ],
+  },
+  "meta-ads": {
+    title: "Meta Ads",
+    subtitle: "Facebook and Instagram campaigns that turn attention into action.",
+    description: "We create and manage Meta Ads campaigns for Facebook and Instagram, combining strong creative with focused audiences. Whether the goal is awareness, leads or sales, each campaign is built around a clear message and a measurable next step.",
+    features: ["Facebook and Instagram campaign setup", "Audience and interest targeting", "Creative concepts and ad copy", "Retargeting campaigns", "Performance review and optimisation"],
+    imageUrl: "/images/services/content-creation.webp",
+    workflowSteps: [
+      { title: "Understand the audience", desc: "We identify who the campaign needs to reach and what will make them act." },
+      { title: "Create the creative", desc: "We develop the visuals, video and copy that carry the campaign message." },
+      { title: "Launch and test", desc: "We set up the campaign, audiences and tracking, then begin testing." },
+      { title: "Refine", desc: "We review results and improve the creative, targeting and offer." },
+    ],
+    faqs: [
+      { q: "Do you create the ad creative too?", a: "Yes. We can develop the campaign concept, ad copy, graphics and short-form video needed for Facebook and Instagram." },
+      { q: "Can you run retargeting campaigns?", a: "Yes. We can build retargeting audiences for people who have already interacted with your brand, website or content." },
+    ],
+  },
+  "content-creation": {
+    title: "Content Creation",
+    subtitle: "Scroll-stopping content built around your brand.",
+    description: "We create social-first content that helps brands communicate clearly and stay memorable. From short-form video to campaign visuals and content calendars, the work is shaped around your audience, your goals and the channels where it will appear.",
+    features: ["Short-form video concepts", "Social media graphics", "Photo and video editing", "Content calendars", "Campaign content packages"],
+    imageUrl: "/images/services/content-creation.webp",
+    workflowSteps: [
+      { title: "Find the story", desc: "We define the message, tone and content themes that fit your brand." },
+      { title: "Plan the content", desc: "We organize ideas into a practical calendar for your channels." },
+      { title: "Create and edit", desc: "We produce the video, graphics and copy for each content piece." },
+      { title: "Prepare for publishing", desc: "We deliver channel-ready assets with guidance for rollout." },
+    ],
+    faqs: [
+      { q: "What kind of content do you create?", a: "We create short-form video, social media graphics, campaign visuals, photo edits and supporting copy for digital channels." },
+      { q: "Can you work with existing brand guidelines?", a: "Yes. We can create content within your existing visual identity or help refine the direction where needed." },
+    ],
+  },
+  "electronic-billboards": {
+    title: "Electronic Billboards",
+    subtitle: "High-impact outdoor advertising for the moments people remember.",
+    description: "We help plan and produce electronic billboard campaigns that put your brand in front of a local audience at scale. From large-format creative to campaign timing and placement guidance, the work is designed to be seen, understood and remembered.",
+    features: ["Billboard campaign planning", "Large-format creative design", "Motion and static screen assets", "Placement and timing guidance", "Campaign rollout support"],
+    imageUrl: "/images/services/growth-marketing.webp",
+    workflowSteps: [
+      { title: "Plan the campaign", desc: "We define the audience, locations, timing and campaign objective." },
+      { title: "Design for the screen", desc: "We create bold, readable creative made for large-format digital displays." },
+      { title: "Prepare the assets", desc: "We deliver the final motion or static files in the required specifications." },
+      { title: "Launch and review", desc: "We support the rollout and review how the campaign is performing." },
+    ],
+    faqs: [
+      { q: "Do you design for motion billboards?", a: "Yes. We can create both static and motion assets designed specifically for electronic billboard screens." },
+      { q: "Can you help with placement?", a: "We can support campaign planning and help coordinate placement and timing with the relevant billboard partners." },
+    ],
+  },
 };

@@ -3,11 +3,11 @@
 import { motion } from "framer-motion";
 
 const reasons = [
-  "Strategy-led creative",
-  "Custom web design",
-  "Distinctive brand identity",
-  "Mobile-friendly websites",
-  "Content made for your audience",
+  "Performance-led marketing",
+  "Google & Meta Ads",
+  "Content that converts",
+  "Electronic billboards",
+  "Clear campaign reporting",
   "A collaborative process"
 ];
 

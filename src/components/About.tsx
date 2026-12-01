@@ -44,7 +44,7 @@ export default function About() {
               Good work starts with a clear process.
             </h2>
             <p className="mb-9 max-w-xl text-lg leading-relaxed text-white/60">
-              Famora is a digital creative studio in Islamabad. We bring brand identity, graphic design, web development, and digital marketing together to help businesses show up with confidence.
+              Famora is a digital marketing and advertising studio in Islamabad. We bring digital marketing, Google and Meta advertising, content creation, electronic billboards, brand identity and web development together to help businesses show up with confidence.
             </p>
           </motion.div>
 

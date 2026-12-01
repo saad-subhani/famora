@@ -70,47 +70,64 @@ export default function Hero() {
           transition={{ duration: 0.6, ease: "easeOut" }}
           className="flex items-center gap-2 rounded-[20px] bg-white/10 border border-white/20 px-4 py-2 mb-[32px]"
         >
-          <div className="w-[6px] h-[6px] bg-accent-electric rounded-full animate-pulse"></div>
-          <span className="text-[13px] font-medium tracking-wide">
-            <span className="text-white/60">Digital creative studio · </span>
-            <span className="text-white font-semibold">Islamabad, Pakistan</span>
-          </span>
-        </motion.div>
+              <div className="w-[6px] h-[6px] bg-accent-electric rounded-full animate-pulse"></div>
+              <span className="text-[13px] font-medium tracking-wide">
+                <span className="text-white/60">Digital marketing &amp; advertising studio · </span>
+                <span className="text-white font-semibold">Islamabad, Pakistan</span>
+              </span>
+            </motion.div>
 
-        {/* Heading */}
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
-          className="text-[36px] sm:text-[48px] md:text-[62px] font-medium leading-[1.15] text-center max-w-[900px] tracking-tight"
-          style={{
-            backgroundImage: "linear-gradient(144.5deg, #FFFFFF 28%, rgba(255,255,255,0.7) 115%)",
-            WebkitBackgroundClip: "text",
-            WebkitTextFillColor: "transparent",
-            backgroundClip: "text",
-            color: "transparent"
-          }}
-        >
-          <TextDecode text="We Build Bold Brands and Digital Experiences." />
-        </motion.h1>
+            {/* Heading */}
+            <motion.h1
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
+              className="text-[32px] sm:text-[44px] md:text-[58px] font-medium leading-[1.12] text-center max-w-[1000px] tracking-tight"
+              style={{
+                backgroundImage: "linear-gradient(144.5deg, #FFFFFF 28%, rgba(255,255,255,0.7) 115%)",
+                WebkitBackgroundClip: "text",
+                WebkitTextFillColor: "transparent",
+                backgroundClip: "text",
+                color: "transparent"
+              }}
+            >
+              <TextDecode text="Digital Marketing, Google Ads, Meta Ads, Content Creation & Electronic Billboards." />
+            </motion.h1>
 
-        {/* Subtitle */}
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
-          className="mt-[24px] mb-[40px] text-[15px] md:text-[18px] font-normal text-white/70 max-w-[720px] text-center leading-relaxed"
-        >
-          From graphic design and brand identity to thoughtful websites and digital marketing, we help businesses show up with clarity and character.
-        </motion.p>
+            {/* Subtitle */}
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
+              className="mt-[24px] mb-[22px] text-[15px] md:text-[18px] font-normal text-white/70 max-w-[760px] text-center leading-relaxed"
+            >
+              We help brands get discovered, generate leads and stay memorable — with performance-driven digital marketing, Google and Meta advertising, scroll-stopping content and high-impact electronic billboard campaigns.
+            </motion.p>
 
-        {/* Action Buttons */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.3, ease: "easeOut" }}
-          className="flex flex-col sm:flex-row items-center justify-center gap-4"
-        >
+            {/* Core expertise */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.25, ease: "easeOut" }}
+              className="mb-[38px] flex flex-wrap items-center justify-center gap-2"
+            >
+              {["Digital Marketing", "Google Ads", "Meta Ads", "Content Creation", "Electronic Billboards"].map((item) => (
+                <span
+                  key={item}
+                  className="rounded-full border border-accent-electric/30 bg-accent-electric/10 px-3.5 py-1.5 text-[11px] font-medium tracking-wide text-white/80 backdrop-blur-sm md:text-[12px]"
+                >
+                  {item}
+                </span>
+              ))}
+            </motion.div>
+
+            {/* Action Buttons */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.3, ease: "easeOut" }}
+              className="flex flex-col sm:flex-row items-center justify-center gap-4"
+            >
           <MagneticButton>
             <Link
               href="/get-started"

@@ -4,6 +4,8 @@ import CinematicStoryScroll from "@/components/CinematicStoryScroll";
 import StatsStrip from "@/components/StatsStrip";
 import About from "@/components/About";
 import Services from "@/components/Services";
+import PortfolioSection from "@/components/PortfolioSection";
+import ProfessionalProfile from "@/components/ProfessionalProfile";
 import WhyChooseUs from "@/components/WhyChooseUs";
 import FAQ from "@/components/FAQ";
 import CTABanner from "@/components/CTABanner";
@@ -17,6 +19,8 @@ export default function Home() {
       <StatsStrip />
       <About />
       <Services />
+      <ProfessionalProfile />
+      <PortfolioSection />
       <WhyChooseUs />
       <FAQ />
       <CTABanner />

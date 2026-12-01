@@ -21,6 +21,16 @@ const nextConfig = {
         source: '/services.html',
         destination: '/#services',
         permanent: true,
+      },
+      {
+        source: '/cms/portfolio',
+        destination: '/portfolio',
+        permanent: true,
+      },
+      {
+        source: '/cms',
+        destination: '/portfolio',
+        permanent: true,
       }
     ];
   },

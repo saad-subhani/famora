@@ -3,10 +3,10 @@
 import { motion } from "framer-motion";
 
 const services = [
-  { number: "01", label: "Brand identity" },
-  { number: "02", label: "Web development" },
-  { number: "03", label: "Graphic design" },
-  { number: "04", label: "Digital marketing" },
+  { number: "01", label: "Digital marketing" },
+  { number: "02", label: "Google & Meta Ads" },
+  { number: "03", label: "Content creation" },
+  { number: "04", label: "Electronic billboards" },
 ];
 
 export default function StatsStrip() {
@@ -20,7 +20,7 @@ export default function StatsStrip() {
           className="mb-16 text-center"
         >
           <h2 className="text-lg font-medium uppercase tracking-widest text-white/60">
-            Creative and digital services for every stage of your brand
+            Digital marketing, paid ads, content and outdoor advertising — our core expertise
           </h2>
         </motion.div>
 

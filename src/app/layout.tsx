@@ -16,26 +16,30 @@ const plusJakartaSans = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--fon
 
 const siteUrl = "https://famora-ruby.vercel.app";
 const siteDescription =
-  "Famora Marketing is an Islamabad-based digital creative studio offering web development, graphic design, brand identity, content, and digital marketing.";
+  "Famora Marketing is an Islamabad-based digital marketing and advertising studio specialising in digital marketing, Google Ads, Meta Ads, content creation and electronic billboards.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Famora Marketing | Web, Graphic Design & Digital Marketing",
+  title: "Famora Marketing | Digital Marketing, Google Ads & Meta Ads",
   description: siteDescription,
   applicationName: "Famora Marketing",
   keywords: [
     "Famora Marketing",
-    "web development",
-    "graphic design",
     "digital marketing",
+    "Google Ads",
+    "Meta Ads",
+    "Facebook ads",
+    "Instagram ads",
+    "content creation",
+    "electronic billboards",
+    "outdoor advertising",
     "brand strategy",
-    "digital experiences",
     "Islamabad",
   ],
   alternates: { canonical: siteUrl },
   icons: { icon: "/images/famora-marketing.png" },
   openGraph: {
-    title: "Famora Marketing | Web, Graphic Design & Digital Marketing",
+    title: "Famora Marketing | Digital Marketing, Google Ads & Meta Ads",
     description: siteDescription,
     url: siteUrl,
     siteName: "Famora Marketing",
@@ -45,7 +49,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Famora Marketing | Web, Graphic Design & Digital Marketing",
+    title: "Famora Marketing | Digital Marketing, Google Ads & Meta Ads",
     description: siteDescription,
     images: ["/images/famora-marketing.png"],
   },

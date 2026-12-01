@@ -21,3 +21,7 @@ npm run start
 ```
 
 Project enquiries use the `FAMORA_CONTACT_WEBHOOK_URL` environment variable when configured. Without it, the form opens an email draft to `hello@famoramarketing.com`.
+
+## Portfolio content
+
+Portfolio content is static and lives in `src/data/portfolio.ts`. Update the `defaultPortfolio` array to add or edit projects, set `featured: true` on the projects that should appear on the homepage, and adjust `profileContent` for Nooh Hamid's profile details. New projects automatically get a page at `/portfolio/[slug]` and are included in the sitemap.

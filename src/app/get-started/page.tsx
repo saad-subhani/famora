@@ -77,7 +77,7 @@ export default function GetStartedPage() {
                 Tell us about your next project
               </h1>
               <p className="text-white/60 mb-10 text-base md:text-lg max-w-2xl leading-relaxed">
-                Tell us what you are looking for, from a new website or brand identity to graphic design and digital marketing.
+                Tell us what you are looking for — from digital marketing, Google Ads, Meta Ads and content creation to electronic billboards and a full brand presence.
               </p>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10 pb-8 border-b border-white/10">
@@ -129,12 +129,16 @@ export default function GetStartedPage() {
                       className="w-full bg-black border border-white/10 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-accent-electric transition-colors appearance-none cursor-pointer"
                     >
                       <option value="">Select a service</option>
+                      <option value="Digital Marketing">Digital marketing</option>
+                      <option value="Google Ads">Google Ads</option>
+                      <option value="Meta Ads">Meta Ads</option>
+                      <option value="Content Creation">Content creation</option>
+                      <option value="Electronic Billboards">Electronic billboards</option>
+                      <option value="Social Media & Content">Social media &amp; content</option>
                       <option value="Brand Identity">Brand identity</option>
                       <option value="Graphic Design">Graphic design</option>
                       <option value="Website Design & Development">Website design &amp; development</option>
                       <option value="UI/UX & Product Design">UI/UX &amp; product design</option>
-                      <option value="Digital Marketing">Digital marketing</option>
-                      <option value="Social Media & Content">Social media &amp; content</option>
                       <option value="SEO">SEO</option>
                       <option value="E-commerce Website">E-commerce website</option>
                       <option value="Other">Other (tell us more below)</option>

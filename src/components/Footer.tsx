@@ -5,6 +5,7 @@ import { ArrowUpRight } from "lucide-react";
 const footerLinks = [
   { label: "About", href: "/#about" },
   { label: "Services", href: "/#services" },
+  { label: "Portfolio", href: "/portfolio" },
   { label: "Contact", href: "/#contact" },
 ];
 
@@ -46,10 +47,11 @@ export default function Footer() {
             <h4 className="mb-5 font-medium text-white">Services</h4>
             <ul className="space-y-3">
               {[
-                { label: "Graphic design", href: "/services/graphic-design" },
-                { label: "Brand identity", href: "/services/brand-identity" },
-                { label: "Web development", href: "/services/web-development" },
                 { label: "Digital marketing", href: "/services/digital-marketing" },
+                { label: "Google Ads", href: "/services/google-ads" },
+                { label: "Meta Ads", href: "/services/meta-ads" },
+                { label: "Content creation", href: "/services/content-creation" },
+                { label: "Electronic billboards", href: "/services/electronic-billboards" },
               ].map((link) => (
                 <li key={link.label}>
                   <Link href={link.href} className="text-sm text-white/50 transition-colors hover:text-white">
@@ -82,8 +84,9 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-white/10 pt-7 text-center text-xs text-white/40 md:text-left">
-          © {new Date().getFullYear()} Famora Marketing. All rights reserved.
+        <div className="flex flex-col gap-3 border-t border-white/10 pt-7 text-center text-xs text-white/40 md:flex-row md:items-center md:justify-between md:text-left">
+          <span>© {new Date().getFullYear()} Famora Marketing. All rights reserved.</span>
+          <Link href="/portfolio" className="transition-colors hover:text-white/70">View all portfolio</Link>
         </div>
       </div>
     </footer>

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Palette, LayoutTemplate, Smartphone, Megaphone, Share2, Search } from "lucide-react";
+import { Megaphone, Search, Target, Video, Monitor, Share2 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import TiltCard from "./TiltCard";
@@ -9,12 +9,12 @@ import TextDecode from "./TextDecode";
 
 
 const services = [
-  { title: "Graphic Design & Branding", description: "Memorable visual identities and creative assets for every channel.", href: "/services/graphic-design", icon: Palette },
-  { title: "Web Design & Development", description: "Responsive websites that bring your brand and ideas online.", href: "/services/web-development", icon: LayoutTemplate },
-  { title: "UI/UX & Product Design", description: "Clear, intuitive experiences for websites, apps, and digital products.", href: "/services/ui-ux-design", icon: Smartphone },
-  { title: "Digital Marketing", description: "Thoughtful campaigns that connect your brand with the right audience.", href: "/services/digital-marketing", icon: Megaphone },
+  { title: "Digital Marketing", description: "Performance-led campaigns that turn attention into leads and sales.", href: "/services/digital-marketing", icon: Megaphone },
+  { title: "Google Ads", description: "Search, display and remarketing campaigns built around real intent.", href: "/services/google-ads", icon: Search },
+  { title: "Meta Ads", description: "Facebook and Instagram campaigns that turn attention into action.", href: "/services/meta-ads", icon: Target },
+  { title: "Content Creation", description: "Short-form video and scroll-stopping content made for your brand.", href: "/services/content-creation", icon: Video },
+  { title: "Electronic Billboards", description: "High-impact large-format screen campaigns built to be remembered.", href: "/services/electronic-billboards", icon: Monitor },
   { title: "Social Media & Content", description: "Consistent content and channel-ready creative for your brand.", href: "/services/social-media-content", icon: Share2 },
-  { title: "Search Engine Optimization", description: "Useful improvements that help people discover your website.", href: "/services/seo", icon: Search },
 ];
 
 export default function Services() {
@@ -41,7 +41,7 @@ export default function Services() {
           className="mb-20 text-center"
         >
           <h2 className="text-[40px] md:text-[56px] font-medium text-white leading-[1.1] mb-6">
-            <TextDecode text="Digital Services That Move Your Brand Forward" />
+            <TextDecode text="Marketing, Advertising & Content That Moves Your Brand Forward" />
           </h2>
           <div className="w-[60px] h-[2px] bg-accent-electric mx-auto"></div>
         </motion.div>
